@@ -1,4 +1,4 @@
-@icon("res://player/states/state.svg")
+@icon("res://02_world/player/states/state.svg")
 class_name PlayerStateJump extends PlayerState
 
 # Apa yang terjadi jika state di initialisasi
