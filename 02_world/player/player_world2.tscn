@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dp6ypnt14khry" path="res://02_world/player/sprites/hero.png" id="2_1vu62"]
 [ext_resource type="Script" uid="uid://43f2qcwvq7ej" path="res://02_world/player/states/idle.gd" id="2_15eex"]
 [ext_resource type="Script" uid="uid://b4wfmetpwaryk" path="res://02_world/player/states/run.gd" id="4_1vu62"]
+[ext_resource type="Script" uid="uid://dx71qa4j36f6m" path="res://02_world/player/states/jump.gd" id="5_5qdnn"]
+[ext_resource type="Script" uid="uid://c4yd25locnx57" path="res://02_world/player/states/fall.gd" id="6_2utah"]
 
 [sub_resource type="Animation" id="Animation_xqs74"]
 resource_name = "idle"
@@ -43,8 +45,12 @@ unique_name_in_owner = true
 script = ExtResource("4_1vu62")
 
 [node name="Jump" type="Node" parent="States" unique_id=103729261]
+unique_name_in_owner = true
+script = ExtResource("5_5qdnn")
 
 [node name="Fall" type="Node" parent="States" unique_id=1373056206]
+unique_name_in_owner = true
+script = ExtResource("6_2utah")
 
 [node name="Label" type="Label" parent="." unique_id=934094282]
 texture_filter = 2

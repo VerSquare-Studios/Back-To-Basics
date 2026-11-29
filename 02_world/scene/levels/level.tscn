@@ -11,6 +11,9 @@ gradient = SubResource("Gradient_eo4cu")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfnip"]
 size = Vector2(490, 30.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e1mf"]
+size = Vector2(97, 101)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eo4cu"]
 size = Vector2(485.02832, 175.89847)
 
@@ -34,6 +37,17 @@ texture = SubResource("GradientTexture2D_eo4cu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D" unique_id=259511640]
 position = Vector2(242, 263.75)
 shape = SubResource("RectangleShape2D_dfnip")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Ground" unique_id=1834252158]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/StaticBody2D4" unique_id=1894076760]
+position = Vector2(438.5, 229.5)
+scale = Vector2(1.4843749, 1.5468749)
+texture = SubResource("GradientTexture2D_eo4cu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D4" unique_id=1014525666]
+position = Vector2(438.5, 228.5)
+shape = SubResource("RectangleShape2D_6e1mf")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Ground" unique_id=807363839]
 position = Vector2(-29, -90)

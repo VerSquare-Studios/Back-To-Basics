@@ -17,6 +17,9 @@ func exit() -> void:
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?
 func handle_input( _event: InputEvent ) -> PlayerState:	
+	if _event.is_action_pressed("jump"):
+		return jump
+	
 	return next_state
 	
 # Apa yang terjadi setiap proses tick di state ini

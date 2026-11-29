@@ -18,6 +18,9 @@ func exit() -> void:
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?
 func handle_input( _event: InputEvent ) -> PlayerState:
+	if _event.is_action_pressed("jump"):
+		return jump
+	
 	return next_state
 	
 # Apa yang terjadi setiap proses tick di state ini
@@ -30,6 +33,9 @@ func process(_delta: float) -> PlayerState:
 # Apa yang terjadi setiap proses fisika di stata ini
 func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = player.direction.x * player.move_speed
+	
+	if not player.is_on_floor():
+		return fall
 	
 	return next_state
 	
