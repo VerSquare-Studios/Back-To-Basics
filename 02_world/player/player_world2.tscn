@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cgc5diq6jjt7c"]
 
-[ext_resource type="Script" uid="uid://ywgojsivk2gx" path="res://01_world/player/scripts/player.gd" id="1_iwnpr"]
-[ext_resource type="Texture2D" uid="uid://dp6ypnt14khry" path="res://01_world/player/sprites/hero.png" id="2_1vu62"]
-[ext_resource type="Script" uid="uid://43f2qcwvq7ej" path="res://01_world/player/states/idle.gd" id="2_15eex"]
-[ext_resource type="Script" uid="uid://b4wfmetpwaryk" path="res://01_world/player/states/run.gd" id="4_1vu62"]
+[ext_resource type="Script" uid="uid://ywgojsivk2gx" path="res://02_world/player/scripts/player.gd" id="1_iwnpr"]
+[ext_resource type="Texture2D" uid="uid://dp6ypnt14khry" path="res://02_world/player/sprites/hero.png" id="2_1vu62"]
+[ext_resource type="Script" uid="uid://43f2qcwvq7ej" path="res://02_world/player/states/idle.gd" id="2_15eex"]
+[ext_resource type="Script" uid="uid://b4wfmetpwaryk" path="res://02_world/player/states/run.gd" id="4_1vu62"]
 
 [sub_resource type="Animation" id="Animation_xqs74"]
 resource_name = "idle"
@@ -16,7 +16,7 @@ _data = {
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vu62"]
 height = 44.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1921450709]
+[node name="Player_World2" type="CharacterBody2D" unique_id=1921450709]
 script = ExtResource("1_iwnpr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=846920477]

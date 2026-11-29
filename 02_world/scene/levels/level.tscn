@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpyl5p8cbkx4d"]
 
-[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://01_world/player/player.tscn" id="1_eo4cu"]
+[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player_world2.tscn" id="1_eo4cu"]
 
 [sub_resource type="Gradient" id="Gradient_eo4cu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -19,13 +19,12 @@ size = Vector2(485.02832, 175.89847)
 
 [node name="Level" type="Node2D" unique_id=721654124]
 
-[node name="Player" parent="." unique_id=1921450709 instance=ExtResource("1_eo4cu")]
+[node name="Player_World2" parent="." unique_id=1921450709 instance=ExtResource("1_eo4cu")]
 position = Vector2(217, 130)
 
 [node name="Ground" type="Node2D" parent="." unique_id=719488080]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Ground" unique_id=86002115]
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground/StaticBody2D" unique_id=2105788849]
 position = Vector2(241.5, 264)
@@ -38,7 +37,6 @@ shape = SubResource("RectangleShape2D_dfnip")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Ground" unique_id=807363839]
 position = Vector2(-29, -90)
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground/StaticBody2D2" unique_id=1502529099]
 position = Vector2(296.25348, 424.1685)
