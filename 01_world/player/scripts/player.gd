@@ -1,0 +1,90 @@
+class_name  Player extends CharacterBody2D
+
+#region /// Ekspor Variabel
+@export var move_speed: float = 150
+#endregion
+
+#region /// Variabel State Machine
+var states: Array[ PlayerState ]
+var current_state: PlayerState: 
+	get: return states.front()
+var previous_state: PlayerState:
+	get: return states[ 1 ]
+#endregion
+
+#region /// Variabel Standar
+var direction: Vector2 = Vector2.ZERO
+#endregion
+
+func _ready() -> void:
+	# initialisasi state
+	initialize_state()
+	pass
+	
+func _process(_delta: float) -> void:
+	update_direction()
+	
+	change_state( current_state.process(_delta) )
+	pass
+	
+func _physics_process(_delta: float) -> void:
+	velocity.y += get_gravity().y * _delta
+	change_state( current_state.physics_process(_delta) )
+	move_and_slide()
+	pass
+
+func _unhandled_input(event: InputEvent) -> void:
+	change_state( current_state.handle_input(event) )
+	pass
+
+func initialize_state() -> void:
+	states = []
+	
+	# Ambil semua state
+	for child in $States.get_children():
+		if child is PlayerState:
+			states.append( child )
+			child.player = self
+	
+	# Stop kode ketika isi dari states tidak ada / 0
+	if states.size() == 0:
+		return
+	
+	# Initialisasi semua state
+	for state in states:
+		state.init()
+		
+	# Set state awal (Node teratas akan dimulai terlebih dahulu)
+	change_state(current_state)
+	current_state.enter()
+	
+	$Label.text = current_state.name
+	pass
+
+
+func change_state( new_state: PlayerState ) -> void:
+	if new_state == null:
+		return
+	elif new_state == current_state:
+		return
+		
+	if current_state:
+		current_state.exit()
+		
+	states.push_front( new_state )
+	current_state.enter()
+	states.resize(3)
+	
+	$Label.text = current_state.name
+	pass
+
+func update_direction() -> void:
+	var prev_direction: Vector2  = direction
+	#direction = Input.get_vector("left", "right", "up", "down")
+	
+	var x_axis:= Input.get_axis("left", "right")
+	var y_axis:= Input.get_axis("up", "down")
+	
+	direction = Vector2(x_axis, y_axis)
+	
+	pass

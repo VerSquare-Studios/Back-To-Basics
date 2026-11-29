@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cgc5diq6jjt7c"]
+
+[ext_resource type="Script" uid="uid://ywgojsivk2gx" path="res://01_world/player/scripts/player.gd" id="1_iwnpr"]
+[ext_resource type="Texture2D" uid="uid://dp6ypnt14khry" path="res://01_world/player/sprites/hero.png" id="2_1vu62"]
+[ext_resource type="Script" uid="uid://43f2qcwvq7ej" path="res://01_world/player/states/idle.gd" id="2_15eex"]
+[ext_resource type="Script" uid="uid://b4wfmetpwaryk" path="res://01_world/player/states/run.gd" id="4_1vu62"]
+
+[sub_resource type="Animation" id="Animation_xqs74"]
+resource_name = "idle"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oirbl"]
+_data = {
+&"idle": SubResource("Animation_xqs74")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vu62"]
+height = 44.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1921450709]
+script = ExtResource("1_iwnpr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=846920477]
+position = Vector2(0, -39)
+texture = ExtResource("2_1vu62")
+hframes = 16
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=748097009]
+libraries/ = SubResource("AnimationLibrary_oirbl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=171164049]
+position = Vector2(0, -22)
+shape = SubResource("CapsuleShape2D_1vu62")
+
+[node name="States" type="Node" parent="." unique_id=558131959]
+
+[node name="Idle" type="Node" parent="States" unique_id=2055784537]
+unique_name_in_owner = true
+script = ExtResource("2_15eex")
+
+[node name="Run" type="Node" parent="States" unique_id=1396759758]
+unique_name_in_owner = true
+script = ExtResource("4_1vu62")
+
+[node name="Label" type="Label" parent="." unique_id=934094282]
+texture_filter = 2
+offset_left = -41.0
+offset_top = -77.0
+offset_right = 42.0
+offset_bottom = -54.0
+theme_override_font_sizes/font_size = 12
+text = "Label"
+horizontal_alignment = 1
