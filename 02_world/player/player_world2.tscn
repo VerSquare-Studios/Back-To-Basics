@@ -42,6 +42,10 @@ script = ExtResource("2_15eex")
 unique_name_in_owner = true
 script = ExtResource("4_1vu62")
 
+[node name="Jump" type="Node" parent="States" unique_id=103729261]
+
+[node name="Fall" type="Node" parent="States" unique_id=1373056206]
+
 [node name="Label" type="Label" parent="." unique_id=934094282]
 texture_filter = 2
 offset_left = -41.0

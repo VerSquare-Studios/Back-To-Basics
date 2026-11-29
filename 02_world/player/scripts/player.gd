@@ -1,7 +1,7 @@
 class_name  Player extends CharacterBody2D
 
 #region /// Ekspor Variabel
-@export var move_speed: float = 150
+@export var move_speed: float = 150	
 #endregion
 
 #region /// Variabel State Machine
