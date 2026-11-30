@@ -1,6 +1,6 @@
 class_name Menu extends Control
 
-const PLATFORMER = "res://02_world/scene/levels/level.tscn"
+const PLATFORMER = "res://02_world/levels/battle/battle.tscn"
 const TOPDOWN = "res://01_world/scenes/main.tscn"
 
 func _ready() -> void:

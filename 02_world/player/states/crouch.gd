@@ -14,16 +14,17 @@ func enter() -> void:
 	
 	player.collision_stand.disabled = true
 	player.collision_crouch.disabled = false
-	player.sprite.scale.y = 0.6
-	player.sprite.position.y = -23.0
+	#player.sprite.scale.y = 0.6
+	#player.sprite.position.y = -23.0
+	player.animated_player.play("crouch_idle")
 	pass
 
 # Apa yang terjadi jika keluar dari state ini
 func exit() -> void:
 	player.collision_stand.disabled = false
 	player.collision_crouch.disabled = true
-	player.sprite.scale.y = 1.0
-	player.sprite.position.y = -39.0
+	#player.sprite.scale.y = 1.0
+	#player.sprite.position.y = -39.0
 	pass
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?

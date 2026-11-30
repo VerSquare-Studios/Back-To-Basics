@@ -448,9 +448,8 @@ script = ExtResource("1_iwnpr")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=716354926]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_g7b7a")
-animation = &"crouch_walk"
+animation = &"run"
 autoplay = "idle"
-frame_progress = 0.7434023
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=846920477]
 visible = false
@@ -494,7 +493,6 @@ script = ExtResource("6_2utah")
 [node name="Crouch" type="Node" parent="States" unique_id=595350257]
 unique_name_in_owner = true
 script = ExtResource("7_2utah")
-deceleration_rate = null
 
 [node name="Label" type="Label" parent="." unique_id=934094282]
 texture_filter = 2
@@ -507,5 +505,6 @@ text = "Label"
 horizontal_alignment = 1
 
 [node name="OneWayPlatformRaycast" type="RayCast2D" parent="." unique_id=1255188722]
+z_index = 1
 target_position = Vector2(0, 4)
 collision_mask = 2

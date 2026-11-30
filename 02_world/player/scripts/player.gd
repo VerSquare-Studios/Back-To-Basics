@@ -102,6 +102,9 @@ func update_direction() -> void:
 	var y_axis:= Input.get_axis("up", "down")
 	
 	direction = Vector2(x_axis, y_axis)
+	
+	if direction.x != 0:
+		animated_player.scale.x = direction.x
 	pass
 
 func add_debug_indicator(color: Color = Color.RED) -> void:
