@@ -1,0 +1,34 @@
+@tool
+@icon("res://02_world/General/icons/level_bounds.svg")
+
+class_name LevelBounds extends Node2D
+
+@export_range(480, 2048, 32, "suffix:px") var width: int = 480 : set = _on_width_changed
+@export_range(270, 2048, 32, "suffix:px") var height: int = 270 : set = _on_height_changed
+
+func _ready() -> void:
+	# Handle Z-Index
+	z_index = 256
+	
+	# Check dan dapatkan Camera
+	
+	# Update camera limits
+	
+	pass
+	
+func _draw() -> void:
+	if Engine.is_editor_hint():
+		var Rect: Rect2 = Rect2(Vector2.ZERO, Vector2(width, height))
+		
+		draw_rect(Rect, Color.CORNFLOWER_BLUE, false, 3)
+	pass
+
+func _on_width_changed(new_width: int) -> void:
+	width = new_width
+	queue_redraw()
+	pass
+
+func _on_height_changed(new_height: int) -> void:
+	height = new_height
+	queue_redraw()
+	pass

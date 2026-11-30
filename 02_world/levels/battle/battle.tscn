@@ -2,14 +2,22 @@
 
 [ext_resource type="TileSet" uid="uid://dhbq5c5plomim" path="res://02_world/levels/tilesets/forrest.tres" id="1_3lgln"]
 [ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player_world2.tscn" id="2_3883j"]
+[ext_resource type="Script" uid="uid://bomktxdxuq8mq" path="res://02_world/General/scripts/level_bounds.gd" id="3_pvudg"]
 
 [node name="Battle" type="Node2D" unique_id=449697066]
+
+[node name="LevelBounds" type="Node2D" parent="." unique_id=1912569228]
+z_index = 256
+script = ExtResource("3_pvudg")
+width = 928
+metadata/_custom_type_script = "uid://bomktxdxuq8mq"
 
 [node name="Player_World2" parent="." unique_id=1921450709 instance=ExtResource("2_3883j")]
 z_index = 1
 position = Vector2(122, 136)
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=739062233]
+position = Vector2(1, 0)
 tile_map_data = PackedByteArray("AAAPAAYAAAATAA8AAAAQAAYAAAAUAA8AAAARAAYAAAAVAA8AAAASAAYAAAAWAA8AAAABAAQAAAATAA0AAAABAAUAAAATAA4AAAABAAYAAAATAA8AAAACAAQAAAAUAA0AAAACAAUAAAAUAA4AAAACAAYAAAAUAA8AAAADAAQAAAAVAA0AAAADAAUAAAAVAA4AAAADAAYAAAAVAA8AAAAEAAQAAAAWAA0AAAAEAAUAAAAWAA4AAAAEAAYAAAAWAA8AAAA=")
 tile_set = ExtResource("1_3lgln")
 
