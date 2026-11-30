@@ -2,6 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://dpuyecw6xyi31" path="res://01_world/assets/images/player/Player.png" id="1_gwy23"]
 [ext_resource type="Script" uid="uid://dpwyk8sbthlc5" path="res://01_world/scripts/player.gd" id="1_oblw3"]
+[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://01_world/scripts/inventory_item.gd" id="2_0w41d"]
+[ext_resource type="Resource" uid="uid://bbhwaq7a4yf2r" path="res://01_world/assets/inventory/items/coin.tres" id="3_kefwp"]
+[ext_resource type="Script" uid="uid://djy25c0sqqm4h" path="res://01_world/scripts/inventory.gd" id="4_y6rpq"]
+
+[sub_resource type="Resource" id="Resource_layj6"]
+script = ExtResource("4_y6rpq")
+items = Array[ExtResource("2_0w41d")]([null, ExtResource("3_kefwp"), null, null, ExtResource("3_kefwp"), null, null, ExtResource("3_kefwp")])
+metadata/_custom_type_script = "uid://djy25c0sqqm4h"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oblw3"]
 atlas = ExtResource("1_gwy23")
@@ -288,10 +296,20 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trccy"]
+size = Vector2(9.75, 16.75)
+
 [node name="Player" type="CharacterBody2D" unique_id=1960243189]
 scale = Vector2(4, 4)
 script = ExtResource("1_oblw3")
+inv = SubResource("Resource_layj6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017614715]
 sprite_frames = SubResource("SpriteFrames_trccy")
 animation = &"run_up"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=395145444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1518872517]
+position = Vector2(-0.125, -2.125)
+shape = SubResource("RectangleShape2D_trccy")
