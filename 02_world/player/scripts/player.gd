@@ -4,6 +4,7 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 
 #region ///
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var animated_player: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 @onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast

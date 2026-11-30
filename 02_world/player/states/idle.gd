@@ -9,6 +9,7 @@ func init() -> void:
 # Apa yang terjadi jika memasuki state ini
 func enter() -> void:
 	print("Enter: ", name)
+	player.animated_player.play("idle")
 	pass
 
 # Apa yang terjadi jika keluar dari state ini

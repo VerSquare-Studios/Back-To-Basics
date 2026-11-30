@@ -12,6 +12,8 @@ func enter() -> void:
 	
 	player.add_debug_indicator(Color.GREEN)
 	player.velocity.y = -player.jump_velocity
+	
+	player.animated_player.play("jump")
 	pass
 # Apa yang terjadi jika keluar dari state ini
 func exit() -> void:

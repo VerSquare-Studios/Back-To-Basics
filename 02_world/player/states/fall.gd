@@ -23,6 +23,8 @@ func enter() -> void:
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
+		
+	player.animated_player.play("fall")
 	
 	pass
 

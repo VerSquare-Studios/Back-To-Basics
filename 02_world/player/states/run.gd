@@ -10,6 +10,7 @@ func init() -> void:
 func enter() -> void:
 	# Putar animasi run
 	print("Enter: ", name)
+	player.animated_player.play("run")
 	pass
 
 # Apa yang terjadi jika keluar dari state ini
