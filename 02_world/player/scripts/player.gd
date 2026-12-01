@@ -8,17 +8,22 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 @onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
-
 #endregion
 
 #region /// Ekspor Variabel
-# Run State
+@export_range(10, 255, 1) var max_hp: float = 20.0
+
 @export var move_speed: float = 150.0
-# Jump State
 @export var jump_velocity: float = 450.0
 
 @export var gravity_multiplier: float = 1.0
 #endregion
+
+#region /// Player Stats
+var hp: float = max_hp
+var double_jump: bool = false
+#endregion
+
 
 #region /// Variabel State Machine
 var states: Array[ PlayerState ]

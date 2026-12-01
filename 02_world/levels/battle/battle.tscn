@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://dhbq5c5plomim" path="res://02_world/levels/tilesets/forrest.tres" id="1_3lgln"]
 [ext_resource type="Script" uid="uid://bomktxdxuq8mq" path="res://02_world/General/scripts/level_bounds.gd" id="3_pvudg"]
 [ext_resource type="PackedScene" uid="uid://cbvk6oktxu8m3" path="res://02_world/General/player_spawn/player_spawn.tscn" id="4_8nhr7"]
+[ext_resource type="PackedScene" uid="uid://ct8tfilmgghy2" path="res://00_global/scene_transition/scene_transition.tscn" id="4_kfn0v"]
 
 [node name="Battle" type="Node2D" unique_id=449697066]
 
@@ -25,3 +26,10 @@ tile_set = ExtResource("1_3lgln")
 
 [node name="PlayerSpawn" parent="." unique_id=1904986213 instance=ExtResource("4_8nhr7")]
 position = Vector2(95, 97)
+
+[node name="SceneTransition" parent="." unique_id=1366408526 instance=ExtResource("4_kfn0v")]
+position = Vector2(925, 203)
+size = 2
+location = 2
+target_level = ""
+target_area_name = "SceneTransition"
