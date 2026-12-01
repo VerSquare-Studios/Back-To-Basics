@@ -510,3 +510,4 @@ target_position = Vector2(0, 4)
 collision_mask = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1382937673]
+position_smoothing_enabled = true

@@ -13,16 +13,16 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 		
-	var camera: Camera2D
+	var camera: Camera2D = null
 	
 	while not camera:
 		await get_tree(). process_frame
 		camera = get_viewport(). get_camera_2d()
 	
 	camera.limit_left = int(global_position.x)
-	camera.limits_left = int(global_position.y)
-	camera.limits_right = int(global_position.x)
-	camera.limits_right = int(global_position.y) + width
+	camera.limit_top = int(global_position.y)
+	camera.limit_right = int(global_position.x) + width
+	camera.limit_bottom = int(global_position.y) + height
 	# Check dan dapatkan Camera
 	
 	# Update camera limits
