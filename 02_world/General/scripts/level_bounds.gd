@@ -10,6 +10,19 @@ func _ready() -> void:
 	# Handle Z-Index
 	z_index = 256
 	
+	if Engine.is_editor_hint():
+		return
+		
+	var camera: Camera2D
+	
+	while not camera:
+		await get_tree(). process_frame
+		camera = get_viewport(). get_camera_2d()
+	
+	camera.limit_left = int(global_position.x)
+	camera.limits_left = int(global_position.y)
+	camera.limits_right = int(global_position.x)
+	camera.limits_right = int(global_position.y) + width
 	# Check dan dapatkan Camera
 	
 	# Update camera limits
@@ -20,7 +33,8 @@ func _draw() -> void:
 	if Engine.is_editor_hint():
 		var Rect: Rect2 = Rect2(Vector2.ZERO, Vector2(width, height))
 		
-		draw_rect(Rect, Color.CORNFLOWER_BLUE, false, 3)
+		draw_rect(Rect, Color(0.0, 0.45, 1.0, 0.6), false, 3)
+		draw_rect(Rect, Color(0.0, 0.45, 1.0), false, 1)
 	pass
 
 func _on_width_changed(new_width: int) -> void:
