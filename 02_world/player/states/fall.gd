@@ -1,4 +1,4 @@
-@icon("res://player/states/state.svg")
+@icon("res://02_world/player/states/state.svg")
 class_name PlayerStateFall extends PlayerState
 
 @export var fall_gravity_mutiplier: float = 1.165
@@ -23,6 +23,8 @@ func enter() -> void:
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
+		
+	player.animated_player.play("fall")
 	
 	pass
 
