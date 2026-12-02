@@ -30,24 +30,28 @@ func _ready() -> void:
 		return
 	
 	SceneManager.new_scene_ready.connect(_on_new_scene_ready)
-	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
+	
+	if not area.body_entered.is_connected(_on_player_entered):
+		area.body_entered.connect(_on_player_entered)
 	pass
 	
 func _on_player_entered(node: Node2D) -> void:
+	if not node.is_in_group("Player"):
+		return
+	
 	SceneManager.transition_scene(target_scene, target_area_name, get_offset(node), "left")
 	pass
 
 func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
-	if target_name == name:
-		var player: Node = get_tree().get_first_node_in_group("Player")
-		
+	if target_name != name:
+		return
+	
+	var player: Node2D = get_tree().get_first_node_in_group("Player")
+	
+	if player:
 		player.global_position = global_position + offset
 	pass
 	
-func _on_load_scene_finished() -> void:
-	area.body_entered.connect(_on_player_entered)
-	pass
-
 func apply_area_settings() -> void:
 	area = get_node_or_null("Area2D")
 		
@@ -84,8 +88,8 @@ func get_offset(player: Node2D) -> Vector2:
 		offset.x = player_pos.x - self.global_position.x
 		
 		if location == SIDE.TOP:
-			offset.x = -2
+			offset.y = -2
 		else:
-			offset.x = 48
+			offset.y = 48
 	
 	return offset

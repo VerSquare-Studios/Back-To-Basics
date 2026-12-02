@@ -12,6 +12,8 @@ func _ready() -> void:
 func transition_scene(new_scene: String, target_area: String, player_offset: Vector2, dir: String) -> void:
 	load_scene_started.emit()
 	
+	await get_tree().process_frame
+	
 	get_tree().change_scene_to_file(new_scene)
 	
 	await get_tree().scene_changed
