@@ -34,7 +34,7 @@ func _ready() -> void:
 	pass
 	
 func _on_player_entered(node: Node2D) -> void:
-	SceneManager.transition_scene(target_scene, target_area_name, get_offset(node) "left")
+	SceneManager.transition_scene(target_scene, target_area_name, get_offset(node), "left")
 	pass
 
 func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
@@ -69,6 +69,23 @@ func apply_area_settings() -> void:
 	pass
 	
 func get_offset(player: Node2D) -> Vector2:
+	var offset: Vector2 = Vector2.ZERO
 	
-	return Vector2.ZERO
-	pass
+	var player_pos: Vector2 = player.global_position
+	
+	if location == SIDE.LEFT or location == SIDE.RIGHT:
+		offset.y = player_pos.y - self.global_position.y
+		
+		if location == SIDE.LEFT:
+			offset.x = -12
+		else:
+			offset.x = 12
+	else:
+		offset.x = player_pos.x - self.global_position.x
+		
+		if location == SIDE.TOP:
+			offset.x = -2
+		else:
+			offset.x = 48
+	
+	return offset
