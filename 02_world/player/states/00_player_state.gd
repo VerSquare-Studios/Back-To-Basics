@@ -9,6 +9,9 @@ var next_state: PlayerState
 # referensi ke semua state lain
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
+@onready var jump: PlayerStateJump = %Jump
+@onready var fall: PlayerStateFall = %Fall
+@onready var crouch: PlayerStateCrouch = %Crouch
 #endregion
 
 # Apa yang terjadi jika state di initialisasi

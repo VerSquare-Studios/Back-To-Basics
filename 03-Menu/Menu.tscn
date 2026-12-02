@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://duyab16dcnxtk"]
+
+[ext_resource type="Script" uid="uid://6rjwxafrcv3v" path="res://03-Menu/scripts/menu.gd" id="1_acj3s"]
+
+[node name="Menu" type="Control" unique_id=657876046]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_acj3s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1215133622]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 47.0
+offset_right = 390.0
+offset_bottom = 193.0
+alignment = 1
+
+[node name="Topdown" type="Button" parent="VBoxContainer" unique_id=770180925]
+layout_mode = 2
+text = "Topdown Gameplay"
+
+[node name="Platformer" type="Button" parent="VBoxContainer" unique_id=1092541339]
+layout_mode = 2
+text = "Platformer Gameplay"

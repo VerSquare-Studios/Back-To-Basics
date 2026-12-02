@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ce4lauxsqsqbi"]
+
+[sub_resource type="Gradient" id="Gradient_asv5x"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_phu64"]
+gradient = SubResource("Gradient_asv5x")
+width = 12
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_47sqg"]
+offsets = PackedFloat32Array(0.41566265, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v6uk0"]
+gradient = SubResource("Gradient_47sqg")
+width = 5
+height = 5
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Debug_Jump_Indicator" type="Node2D" unique_id=237810618]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=902960202]
+self_modulate = Color(1, 1, 1, 0.3254902)
+texture = SubResource("GradientTexture2D_phu64")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1155962673]
+texture = SubResource("GradientTexture2D_v6uk0")

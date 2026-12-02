@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpyl5p8cbkx4d"]
 
-[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player_world2.tscn" id="1_eo4cu"]
+[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player_world2.tscn" id="1_0k1rx"]
 
 [sub_resource type="Gradient" id="Gradient_eo4cu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -11,16 +11,27 @@ gradient = SubResource("Gradient_eo4cu")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfnip"]
 size = Vector2(490, 30.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e1mf"]
+size = Vector2(97, 101)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eo4cu"]
-size = Vector2(485.02832, 175.89847)
+size = Vector2(482.62543, 177.89406)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6nb7"]
 size = Vector2(485.02832, 175.89847)
 
-[node name="Level" type="Node2D" unique_id=721654124]
+[sub_resource type="Gradient" id="Gradient_6e1mf"]
+colors = PackedColorArray(1, 1, 1, 0, 0.12156863, 0.36862746, 0.69411767, 1)
 
-[node name="Player_World2" parent="." unique_id=1921450709 instance=ExtResource("1_eo4cu")]
-position = Vector2(217, 130)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v6uk0"]
+gradient = SubResource("Gradient_6e1mf")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6uk0"]
+size = Vector2(64, 61.62964)
+
+[node name="Level" type="Node2D" unique_id=721654124]
 
 [node name="Ground" type="Node2D" parent="." unique_id=719488080]
 
@@ -35,6 +46,17 @@ texture = SubResource("GradientTexture2D_eo4cu")
 position = Vector2(242, 263.75)
 shape = SubResource("RectangleShape2D_dfnip")
 
+[node name="StaticBody2D4" type="StaticBody2D" parent="Ground" unique_id=1834252158]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground/StaticBody2D4" unique_id=1894076760]
+position = Vector2(438.5, 229.5)
+scale = Vector2(1.4843749, 1.5468749)
+texture = SubResource("GradientTexture2D_eo4cu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D4" unique_id=1014525666]
+position = Vector2(438.5, 228.5)
+shape = SubResource("RectangleShape2D_6e1mf")
+
 [node name="StaticBody2D2" type="StaticBody2D" parent="Ground" unique_id=807363839]
 position = Vector2(-29, -90)
 
@@ -45,7 +67,7 @@ scale = Vector2(7.493227, 2.6983378)
 texture = SubResource("GradientTexture2D_eo4cu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/StaticBody2D2" unique_id=510575044]
-position = Vector2(296, 426)
+position = Vector2(297.51315, 425.61337)
 rotation = 0.4428951
 shape = SubResource("RectangleShape2D_eo4cu")
 
@@ -64,3 +86,19 @@ position = Vector2(293.75406, 424.93475)
 rotation = 0.4428951
 scale = Vector2(1.0000002, 1.0000002)
 shape = SubResource("RectangleShape2D_t6nb7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1452428183]
+position = Vector2(321, 152)
+scale = Vector2(1.4375, 0.421875)
+texture = SubResource("GradientTexture2D_v6uk0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=843801636]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1473464529]
+shape = SubResource("RectangleShape2D_v6uk0")
+one_way_collision = true
+
+[node name="Player_World2" parent="." unique_id=1921450709 instance=ExtResource("1_0k1rx")]
+position = Vector2(217, 130)

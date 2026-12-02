@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbvk6oktxu8m3"]
+
+[ext_resource type="Script" uid="uid://cuer8gxejyqmg" path="res://02_world/General/player_spawn/player_spawn.gd" id="1_lc301"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pvudg"]
+load_path = "res://.godot/imported/Player Idle 48x48.png-324a076fda3264b19b671bdf893b9d31.ctex"
+
+[node name="PlayerSpawn" type="Node2D" unique_id=1904986213]
+modulate = Color(1.1941665, 0.2208982, 0.45757663, 1)
+script = ExtResource("1_lc301")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=785273366]
+texture = SubResource("CompressedTexture2D_pvudg")
+hframes = 10

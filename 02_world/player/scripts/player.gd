@@ -1,7 +1,23 @@
-class_name  Player extends CharacterBody2D
+class_name Player extends CharacterBody2D
+
+const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
+
+#region ///
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var animated_player: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_stand: CollisionShape2D = $CollisionStand
+@onready var collision_crouch: CollisionShape2D = $CollisionCrouch
+@onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
+
+#endregion
 
 #region /// Ekspor Variabel
-@export var move_speed: float = 150
+# Run State
+@export var move_speed: float = 150.0
+# Jump State
+@export var jump_velocity: float = 450.0
+
+@export var gravity_multiplier: float = 1.0
 #endregion
 
 #region /// Variabel State Machine
@@ -28,7 +44,7 @@ func _process(_delta: float) -> void:
 	pass
 	
 func _physics_process(_delta: float) -> void:
-	velocity.y += get_gravity().y * _delta
+	velocity.y += get_gravity().y * _delta * gravity_multiplier
 	change_state( current_state.physics_process(_delta) )
 	move_and_slide()
 	pass
@@ -87,4 +103,18 @@ func update_direction() -> void:
 	
 	direction = Vector2(x_axis, y_axis)
 	
+	if direction.x != 0:
+		animated_player.scale.x = direction.x
+	pass
+
+func add_debug_indicator(color: Color = Color.RED) -> void:
+	var debug: Node2D = DEBUG_JUMP_INDICATOR.instantiate()
+	
+	get_tree().root.add_child(debug)
+	debug.global_position = global_position
+	debug.modulate = color
+	
+	await get_tree().create_timer(3.0).timeout
+	
+	debug.queue_free()
 	pass
