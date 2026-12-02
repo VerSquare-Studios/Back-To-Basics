@@ -40,6 +40,7 @@ var direction: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	# initialisasi state
 	initialize_state()
+	self.call_deferred("reparent", get_tree().root)
 	pass
 	
 func _process(_delta: float) -> void:

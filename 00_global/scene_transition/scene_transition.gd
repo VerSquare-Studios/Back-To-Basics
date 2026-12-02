@@ -18,10 +18,35 @@ enum SIDE {
 	set(val):
 		location = val
 		apply_area_settings()
-@export_file("*.tscn") var target_level: String = ""
+@export_file("*.tscn") var target_scene: String = ""
 @export var target_area_name: String = "SceneTransition"
 
 @onready var area: Area2D = $Area2D
+
+func _ready() -> void:
+	apply_area_settings()
+
+	if Engine.is_editor_hint():
+		return
+	
+	SceneManager.new_scene_ready.connect(_on_new_scene_ready)
+	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
+	pass
+	
+func _on_player_entered(node: Node2D) -> void:
+	SceneManager.transition_scene(target_scene, target_area_name, get_offset(node) "left")
+	pass
+
+func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
+	if target_name == name:
+		var player: Node = get_tree().get_first_node_in_group("Player")
+		
+		player.global_position = global_position + offset
+	pass
+	
+func _on_load_scene_finished() -> void:
+	area.body_entered.connect(_on_player_entered)
+	pass
 
 func apply_area_settings() -> void:
 	area = get_node_or_null("Area2D")
@@ -41,5 +66,9 @@ func apply_area_settings() -> void:
 			area.scale.y = 1
 		else:
 			area.scale.y = -1
+	pass
 	
+func get_offset(player: Node2D) -> Vector2:
+	
+	return Vector2.ZERO
 	pass

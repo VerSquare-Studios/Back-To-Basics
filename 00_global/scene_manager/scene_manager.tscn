@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dql5myfbwjnw"]
+
+[ext_resource type="Script" uid="uid://dv8pven5tlecd" path="res://00_global/scene_manager/scene_manager.gd" id="1_4wb0k"]
+
+[node name="SceneManager" type="CanvasLayer" unique_id=2089217170]
+script = ExtResource("1_4wb0k")
+
+[node name="Control" type="Control" parent="." unique_id=697055418]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=216655268]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "halah nyocot"
