@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cyy5ggkt8frmu"]
+
+[ext_resource type="Script" uid="uid://datfkwj6yqrtq" path="res://01_world/scripts/fishing_system.gd" id="1_4q4tx"]
+[ext_resource type="Texture2D" uid="uid://dp5ohlh2v3180" path="res://01_world/assets/inventory/items/apple-icon.png" id="1_624vi"]
+[ext_resource type="Resource" uid="uid://n1sxmqy1kyoy" path="res://01_world/assets/fish/Carp.tres" id="2_mq7fh"]
+[ext_resource type="Resource" uid="uid://cl6kqaxg5ba7y" path="res://01_world/assets/rod/Oak_pole.tres" id="3_7m1ct"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_trccy"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 142.11
+gravity = Vector3(0, 98, 0)
+hue_variation_min = -0.6
+hue_variation_max = -0.20000002
+
+[node name="FishingSystem" type="CanvasLayer" unique_id=340342139]
+script = ExtResource("1_4q4tx")
+fish = ExtResource("2_mq7fh")
+rod = ExtResource("3_7m1ct")
+
+[node name="Control" type="Control" parent="." unique_id=833873197]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1024996558]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39947098, 0.9999998, 0.96146697, 1)
+
+[node name="CatchArea" type="Control" parent="Control" unique_id=2021514228]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BarTrack" type="ColorRect" parent="Control/CatchArea" unique_id=750109362]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -75.0
+offset_right = 15.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9987431, 0.4202647, 0, 1)
+
+[node name="CatchBar" type="ColorRect" parent="Control/CatchArea" unique_id=52676904]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = 30.0
+offset_right = 13.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.44100216, 0.89184487, 0.012462399, 1)
+
+[node name="FishIcon" type="TextureRect" parent="Control/CatchArea" unique_id=1810476299]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_624vi")
+expand_mode = 1
+
+[node name="Progress" type="ProgressBar" parent="Control/CatchArea" unique_id=85918091]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 94.0
+offset_right = 165.52078
+offset_bottom = 104.0
+rotation = -1.5707964
+show_percentage = false
+
+[node name="FishName" type="Label" parent="Control" unique_id=1809035339]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 26.0
+offset_right = 20.0
+offset_bottom = 49.0
+grow_horizontal = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Particles" type="GPUParticles2D" parent="Control" unique_id=607366123]
+unique_name_in_owner = true
+position = Vector2(241, 54)
+emitting = false
+amount = 100
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_trccy")

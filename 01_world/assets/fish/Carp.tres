@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FishType" format=3 uid="uid://n1sxmqy1kyoy"]
+
+[ext_resource type="Script" uid="uid://jldui0tsjfsm" path="res://Fish_type.gd" id="1_kcody"]
+
+[resource]
+script = ExtResource("1_kcody")
+tint = Color(1, 1, 1, 1)
+difficulty = 1.0
+pattern = 1
+metadata/_custom_type_script = "uid://jldui0tsjfsm"

@@ -1,7 +1,7 @@
 extends CharacterBody2D 
 
 
-const SPEED = 200.0
+const SPEED = 100.0
 
 @export var inv: Inv
 
@@ -44,3 +44,6 @@ func play_animation(prefix: String,dir: Vector2) -> void:
 		animated_sprite_2d.play(prefix + "_up")
 	elif dir.y > 0:
 		animated_sprite_2d.play(prefix + "_down")
+
+func collect(item):
+	inv.insert(item)

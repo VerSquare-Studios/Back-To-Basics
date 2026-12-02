@@ -2,13 +2,52 @@
 
 [ext_resource type="Texture2D" uid="uid://dpuyecw6xyi31" path="res://01_world/assets/images/player/Player.png" id="1_gwy23"]
 [ext_resource type="Script" uid="uid://dpwyk8sbthlc5" path="res://01_world/scripts/player.gd" id="1_oblw3"]
-[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://01_world/scripts/inventory_item.gd" id="2_0w41d"]
 [ext_resource type="Resource" uid="uid://bbhwaq7a4yf2r" path="res://01_world/assets/inventory/items/coin.tres" id="3_kefwp"]
 [ext_resource type="Script" uid="uid://djy25c0sqqm4h" path="res://01_world/scripts/inventory.gd" id="4_y6rpq"]
+[ext_resource type="Script" uid="uid://c0m0uen5f5hnj" path="res://01_world/scripts/Inv_slot.gd" id="5_slot"]
+[ext_resource type="PackedScene" uid="uid://d4lvci2oc1wxj" path="res://01_world/scenes/inv_ui.tscn" id="6_kefwp"]
+
+[sub_resource type="Resource" id="Resource_slot1"]
+script = ExtResource("5_slot")
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot2"]
+script = ExtResource("5_slot")
+item = ExtResource("3_kefwp")
+amount = 1
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot3"]
+script = ExtResource("5_slot")
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot4"]
+script = ExtResource("5_slot")
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot5"]
+script = ExtResource("5_slot")
+item = ExtResource("3_kefwp")
+amount = 1
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot6"]
+script = ExtResource("5_slot")
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot7"]
+script = ExtResource("5_slot")
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
+
+[sub_resource type="Resource" id="Resource_slot8"]
+script = ExtResource("5_slot")
+item = ExtResource("3_kefwp")
+amount = 1
+metadata/_custom_type_script = "uid://c0m0uen5f5hnj"
 
 [sub_resource type="Resource" id="Resource_layj6"]
 script = ExtResource("4_y6rpq")
-items = Array[ExtResource("2_0w41d")]([null, ExtResource("3_kefwp"), null, null, ExtResource("3_kefwp"), null, null, ExtResource("3_kefwp")])
+slots = Array[ExtResource("5_slot")]([SubResource("Resource_slot1"), SubResource("Resource_slot2"), SubResource("Resource_slot3"), SubResource("Resource_slot4"), SubResource("Resource_slot5"), SubResource("Resource_slot6"), SubResource("Resource_slot7"), SubResource("Resource_slot8")])
 metadata/_custom_type_script = "uid://djy25c0sqqm4h"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oblw3"]
@@ -296,8 +335,8 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_trccy"]
-size = Vector2(9.75, 16.75)
+[sub_resource type="CircleShape2D" id="CircleShape2D_trccy"]
+radius = 5.939802
 
 [node name="Player" type="CharacterBody2D" unique_id=1960243189]
 scale = Vector2(4, 4)
@@ -308,8 +347,18 @@ inv = SubResource("Resource_layj6")
 sprite_frames = SubResource("SpriteFrames_trccy")
 animation = &"run_up"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=395145444]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1518872517]
-position = Vector2(-0.125, -2.125)
-shape = SubResource("RectangleShape2D_trccy")
+visible = false
+position = Vector2(0, -0.75)
+shape = SubResource("CircleShape2D_trccy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=395145444]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Inv_UI" parent="." unique_id=1504616084 instance=ExtResource("6_kefwp")]
+offset_left = -43.500004
+offset_top = -66.00001
+offset_right = 48.849995
+offset_bottom = -13.349007
+size_flags_horizontal = 4
+size_flags_vertical = 4
