@@ -38,6 +38,9 @@ var direction: Vector2 = Vector2.ZERO
 #endregion
 
 func _ready() -> void:
+	if get_tree().get_first_node_in_group("Player") != self:
+		self.queue_free()
+	
 	# initialisasi state
 	initialize_state()
 	self.call_deferred("reparent", get_tree().root)
