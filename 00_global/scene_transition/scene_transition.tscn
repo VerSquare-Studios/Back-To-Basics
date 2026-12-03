@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ct8tfilmgghy2"]
+
+[ext_resource type="Script" uid="uid://clfon18rwogs8" path="res://00_global/scene_transition/scene_transition.gd" id="1_d5tfd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6uk0"]
+size = Vector2(32, 32)
+
+[node name="SceneTransition" type="Node2D" unique_id=1366408526]
+script = ExtResource("1_d5tfd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1537760974]
+scale = Vector2(-1, 2)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=811574931]
+position = Vector2(16, -16)
+shape = SubResource("RectangleShape2D_v6uk0")
+debug_color = Color(0, 1, 0, 0.1254902)

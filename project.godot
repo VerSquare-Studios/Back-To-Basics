@@ -15,6 +15,13 @@ run/main_scene="uid://duyab16dcnxtk"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SaveManager="*uid://datjkd71o2lgg"
+SceneManager="*uid://dql5myfbwjnw"
+PlayerHud="*uid://dr8raxehjkuam"
+Messages="*uid://dygp61v2hujij"
+
 [display]
 
 window/size/viewport_width=270
@@ -26,7 +33,11 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/script-ide/plugin.cfg")
+enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", "res://addons/script-ide/plugin.cfg", "res://addons/wakatime/plugin.cfg")
+
+[global_group]
+
+Player=""
 
 [input]
 
@@ -99,6 +110,7 @@ attack={
 
 2d_physics/layer_1="Ground"
 2d_physics/layer_2="One Way Platform"
+2d_physics/layer_5="Player"
 
 [physics]
 

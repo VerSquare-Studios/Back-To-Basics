@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpyl5p8cbkx4d"]
 
-[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player_world2.tscn" id="1_0k1rx"]
+[ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player.tscn" id="1_0k1rx"]
 
 [sub_resource type="Gradient" id="Gradient_eo4cu"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
