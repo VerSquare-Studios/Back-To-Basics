@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 SaveManager="*uid://datjkd71o2lgg"
 SceneManager="*uid://dql5myfbwjnw"
+PlayerHud="*uid://dr8raxehjkuam"
+Messages="*uid://dygp61v2hujij"
 
 [display]
 

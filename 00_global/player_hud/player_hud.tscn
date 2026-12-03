@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dr8raxehjkuam"]
+
+[ext_resource type="Texture2D" uid="uid://bmc3d4a0lqbnk" path="res://00_global/player_hud/sprites/health_bar_frame.png" id="1_hv14i"]
+[ext_resource type="Script" uid="uid://c3wqa44radqu0" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
+
+[sub_resource type="Gradient" id="Gradient_vb1bs"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_krxft"]
+gradient = SubResource("Gradient_vb1bs")
+
+[sub_resource type="Gradient" id="Gradient_26715"]
+colors = PackedColorArray(0.6418651, 0.20947728, 0.2176035, 1, 0.9374589, 0.51379526, 0.49750787, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q20oi"]
+gradient = SubResource("Gradient_26715")
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=1506449761]
+layer = 2
+script = ExtResource("1_vb1bs")
+
+[node name="Control" type="Control" parent="." unique_id=863135806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HPMarginContainer" type="MarginContainer" parent="Control" unique_id=90727390]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.208
+anchor_bottom = 0.17
+offset_right = 0.15999603
+offset_bottom = 0.099998474
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/HPMarginContainer" unique_id=1266655963]
+layout_mode = 2
+texture = ExtResource("1_hv14i")
+region_rect = Rect2(0, 0, 40, 20)
+patch_margin_left = 27
+patch_margin_right = 7
+
+[node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=686829333]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 13.0
+offset_right = -3.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 40.0
+rounded = true
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_krxft")
+texture_progress = SubResource("GradientTexture2D_q20oi")

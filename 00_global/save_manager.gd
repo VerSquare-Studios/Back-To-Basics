@@ -24,7 +24,7 @@ func create_new_game_save() -> void:
 	discovered_area.append(new_game_scene)
 	
 	save_data = {
-		"scene_path": new_game_scene,
+		"scene_path": get_tree().root.scene_file_path,
 		"x": 95.0,
 		"y": 97.0,
 		"hp": 20,
@@ -44,18 +44,18 @@ func create_new_game_save() -> void:
 func save_game() -> void:
 	print("saving game...")
 	
-	save_data = {
-		"scene_path": get_tree().root.scene_file_path,
-		"x": 95.0,
-		"y": 97.0,
-		"hp": 20,
-		"max_hp": 20,
-		"dash": false,
-		"double_jump": false,
-		"ground_slam": false,
-		"discovered_area": discovered_area,
-		"persistent_data": persistent_data,
-	}
+	#save_data = {
+		#"scene_path": get_tree().root.scene_file_path,
+		#"x": 95.0,
+		#"y": 97.0,
+		#"hp": 20,
+		#"max_hp": 20,
+		#"dash": false,
+		#"double_jump": false,
+		#"ground_slam": false,
+		#"discovered_area": discovered_area,
+		#"persistent_data": persistent_data,
+	#}
 	
 	pass
 	
