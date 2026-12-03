@@ -30,6 +30,7 @@ func _ready() -> void:
 		return
 	
 	SceneManager.new_scene_ready.connect(_on_new_scene_ready)
+	SceneManager.load_scene_finished.connect(_on_load_scene_finished)
 	
 	if not area.body_entered.is_connected(_on_player_entered):
 		area.body_entered.connect(_on_player_entered)
@@ -50,6 +51,17 @@ func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
 	
 	if player:
 		player.global_position = global_position + offset
+	pass
+	
+func _on_load_scene_finished() -> void:
+	area.monitoring = false
+	
+	area.body_entered.connect(_on_player_entered)
+	
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	
+	area.monitoring = true
 	pass
 	
 func apply_area_settings() -> void:
