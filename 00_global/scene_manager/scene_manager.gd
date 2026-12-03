@@ -14,7 +14,7 @@ func _ready() -> void:
 	pass
 
 func transition_scene(new_scene: String, target_area: String, player_offset: Vector2, dir: String) -> void:
-	get_tree().paused = true
+	#get_tree().paused = true
 	
 	var fade_pos: Vector2 = get_fade_pos(dir)
 	
@@ -32,7 +32,7 @@ func transition_scene(new_scene: String, target_area: String, player_offset: Vec
 	
 	await fade_screen(Vector2.ZERO, -fade_pos)
 	
-	get_tree().paused = false
+	#get_tree().paused = false
 	
 	load_scene_finished.emit()
 	
@@ -44,7 +44,7 @@ func fade_screen(from: Vector2, to: Vector2) -> Signal:
 	
 	var tween: Tween = create_tween()
 	
-	tween.tween_property(fade, "position", to, 0.2)
+	tween.tween_property(fade, "position", to, 0.5)
 	return tween.finished
 
 func get_fade_pos(dir: String) -> Vector2:

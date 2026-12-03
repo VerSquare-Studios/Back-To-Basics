@@ -50,6 +50,7 @@ func _on_new_scene_ready(target_name: String, offset: Vector2) -> void:
 	var player: Node2D = get_tree().get_first_node_in_group("Player")
 	
 	if player:
+		player.get_parent().move_child(player, -1)
 		player.global_position = global_position + offset
 	pass
 	
@@ -107,10 +108,10 @@ func get_offset(player: Node2D) -> Vector2:
 func get_transition_direction() -> String:
 	match location:
 		SIDE.LEFT: 
-			return "right"
-		SIDE.RIGHT:
 			return "left"
+		SIDE.RIGHT:
+			return "right"
 		SIDE.TOP:
-			return "down"
-		_:
 			return "up"
+		_:
+			return "down"
