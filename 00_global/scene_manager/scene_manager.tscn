@@ -2,17 +2,36 @@
 
 [ext_resource type="Script" uid="uid://dv8pven5tlecd" path="res://00_global/scene_manager/scene_manager.gd" id="1_4wb0k"]
 
+[sub_resource type="Gradient" id="Gradient_4wb0k"]
+offsets = PackedFloat32Array(0.333, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dfnip"]
+gradient = SubResource("Gradient_4wb0k")
+width = 1440
+height = 810
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="SceneManager" type="CanvasLayer" unique_id=2089217170]
+process_mode = 3
 script = ExtResource("1_4wb0k")
 
-[node name="Control" type="Control" parent="." unique_id=697055418]
+[node name="Fade" type="Control" parent="." unique_id=697055418]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control" unique_id=216655268]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "halah nyocot"
+[node name="TextureRect" type="TextureRect" parent="Fade" unique_id=170707923]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_dfnip")
