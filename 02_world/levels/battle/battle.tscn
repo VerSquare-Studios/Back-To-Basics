@@ -37,3 +37,6 @@ target_scene = "uid://iec4mfu77iad"
 
 [node name="Player" parent="." unique_id=1921450709 instance=ExtResource("5_kfn0v")]
 position = Vector2(103, 105)
+move_speed = null
+jump_velocity = null
+gravity_multiplier = null

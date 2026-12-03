@@ -11,8 +11,6 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 #endregion
 
 #region /// Ekspor Variabel
-@export_range(10, 255, 1) var max_hp: float = 20.0
-
 @export var move_speed: float = 150.0
 @export var jump_velocity: float = 450.0
 
@@ -20,8 +18,15 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 #endregion
 
 #region /// Player Stats
-var hp: float = max_hp
-var double_jump: bool = false
+var max_hp: float = 20.0:
+	set (val):
+		max_hp = val
+		Messages.player_health_changed.emit(hp, max_hp)
+var hp: float = 20:
+	set (val):
+		hp = clampf(val, 0, max_hp)
+		Messages.player_health_changed.emit(hp, max_hp)
+var dash: bool = false
 #endregion
 
 
@@ -59,6 +64,18 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_MINUS:
+			if Input.is_key_pressed(KEY_SHIFT):
+				max_hp -= 10
+			else:
+				hp -= 2
+		elif event.keycode == KEY_EQUAL:
+			if Input.is_key_pressed(KEY_SHIFT):
+				max_hp += 10
+			else:
+				hp += 2
+	
 	change_state( current_state.handle_input(event) )
 	pass
 
@@ -104,7 +121,7 @@ func change_state( new_state: PlayerState ) -> void:
 	pass
 
 func update_direction() -> void:
-	var prev_direction: Vector2  = direction
+	var prev_direction: Vector2 = direction
 	#direction = Input.get_vector("left", "right", "up", "down")
 	
 	var x_axis:= Input.get_axis("left", "right")
@@ -126,4 +143,8 @@ func add_debug_indicator(color: Color = Color.RED) -> void:
 	await get_tree().create_timer(3.0).timeout
 	
 	debug.queue_free()
+	pass
+	
+func _on_player_healed(amount: float) -> void:
+	hp += amount
 	pass

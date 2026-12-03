@@ -14,6 +14,8 @@ func _ready() -> void:
 	
 	await get_tree().process_frame
 	load_scene_finished.emit()
+	var current_scene = get_tree().current_scene.scene_file_path
+	current_scene_uid = ResourceUID.path_to_uid(current_scene)
 	
 	pass
 
@@ -30,13 +32,13 @@ func transition_scene(new_scene: String, target_area: String, player_offset: Vec
 	
 	get_tree().change_scene_to_file(new_scene)
 	current_scene_uid = ResourceUID.path_to_uid(new_scene)
-	print("current scene:", current_scene_uid)
 	scene_entered.emit(current_scene_uid)
 	
 	await get_tree().scene_changed
 	
 	new_scene_ready.emit(target_area, player_offset)
 	
+	await get_tree().process_frame
 	await fade_screen(Vector2.ZERO, -fade_pos)
 	
 	#get_tree().paused = false

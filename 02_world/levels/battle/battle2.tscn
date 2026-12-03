@@ -25,5 +25,4 @@ tile_set = ExtResource("2_fd3vl")
 [node name="SceneTransition" parent="." unique_id=1366408526 instance=ExtResource("4_ph86g")]
 position = Vector2(-2, 193)
 size = 10
-location = 0
 target_scene = "uid://c2y7d0i6wqdnc"
