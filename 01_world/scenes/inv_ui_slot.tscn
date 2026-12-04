@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rmnxcyrguvqh"]
 
-[ext_resource type="Script" uid="uid://dqugly7ldt52j" path="res://01_world/scripts/inv_ui_slot.gd" id="1_dtraj"]
+[ext_resource type="Script" uid="uid://dqugly7ldt52j" path="res://02_world/General/scripts/scripts/inv_ui_slot.gd" id="1_dtraj"]
 [ext_resource type="Texture2D" uid="uid://bdw6e6agxpo04" path="res://01_world/assets/inventory/items/inventory-slot.png" id="1_mspp1"]
 
 [node name="inv_UI_slot" type="Panel" unique_id=50681855]

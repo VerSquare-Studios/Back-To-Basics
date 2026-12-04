@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4lvci2oc1wxj"]
 
-[ext_resource type="Script" uid="uid://1l7y1h3dgj0f" path="res://01_world/scripts/inv_ui.gd" id="1_beki4"]
+[ext_resource type="Script" uid="uid://1l7y1h3dgj0f" path="res://02_world/General/scripts/scripts/inv_ui.gd" id="1_beki4"]
 [ext_resource type="Texture2D" uid="uid://d5qfcu8yyt0b" path="res://01_world/assets/inventory/items/inventory-background.png" id="2_cdwk6"]
 [ext_resource type="PackedScene" uid="uid://rmnxcyrguvqh" path="res://01_world/scenes/inv_ui_slot.tscn" id="3_wtlfd"]
 

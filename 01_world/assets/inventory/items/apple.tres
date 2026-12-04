@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://d1ju14f56wk2r"]
 
-[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://01_world/scripts/inventory_item.gd" id="1_qms72"]
+[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://02_world/General/scripts/scripts/inventory_item.gd" id="1_qms72"]
 [ext_resource type="Texture2D" uid="uid://dp5ohlh2v3180" path="res://01_world/assets/inventory/items/apple-icon.png" id="2_icon"]
 
 [resource]

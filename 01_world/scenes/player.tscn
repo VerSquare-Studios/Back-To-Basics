@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b2dupmpkcp3vd"]
 
 [ext_resource type="Texture2D" uid="uid://dpuyecw6xyi31" path="res://01_world/assets/images/player/Player.png" id="1_gwy23"]
-[ext_resource type="Script" uid="uid://dpwyk8sbthlc5" path="res://01_world/scripts/player.gd" id="1_oblw3"]
+[ext_resource type="Script" uid="uid://dpwyk8sbthlc5" path="res://02_world/General/scripts/scripts/player.gd" id="1_oblw3"]
 [ext_resource type="Resource" uid="uid://bbhwaq7a4yf2r" path="res://01_world/assets/inventory/items/coin.tres" id="3_kefwp"]
-[ext_resource type="Script" uid="uid://djy25c0sqqm4h" path="res://01_world/scripts/inventory.gd" id="4_y6rpq"]
-[ext_resource type="Script" uid="uid://c0m0uen5f5hnj" path="res://01_world/scripts/Inv_slot.gd" id="5_slot"]
+[ext_resource type="Script" uid="uid://djy25c0sqqm4h" path="res://02_world/General/scripts/scripts/inventory.gd" id="4_y6rpq"]
+[ext_resource type="Script" uid="uid://c0m0uen5f5hnj" path="res://02_world/General/scripts/scripts/Inv_slot.gd" id="5_slot"]
 [ext_resource type="PackedScene" uid="uid://d4lvci2oc1wxj" path="res://01_world/scenes/inv_ui.tscn" id="6_kefwp"]
 
 [sub_resource type="Resource" id="Resource_slot1"]

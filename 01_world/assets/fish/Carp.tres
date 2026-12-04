@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FishType" format=3 uid="uid://n1sxmqy1kyoy"]
 
-[ext_resource type="Script" uid="uid://jldui0tsjfsm" path="res://Fish_type.gd" id="1_kcody"]
+[ext_resource type="Script" uid="uid://jldui0tsjfsm" path="res://02_world/General/scripts/scripts/Fish_type.gd" id="1_kcody"]
 
 [resource]
 script = ExtResource("1_kcody")
