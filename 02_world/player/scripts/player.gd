@@ -68,9 +68,6 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# DEBUG
 	if OS.is_debug_build():
-		if event.is_action_pressed("attack"):
-			attack_area.activate()
-			return
 		if event is InputEventKey and event.pressed:
 			if event.keycode == KEY_MINUS:
 				if Input.is_key_pressed(KEY_SHIFT):

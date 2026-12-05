@@ -270,7 +270,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tcdqm")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_01",
 "speed": 20.0
 }, {
@@ -498,9 +498,8 @@ jump_velocity = 350.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=716354926]
 position = Vector2(31, -40)
 sprite_frames = SubResource("SpriteFrames_g7b7a")
-animation = &"run"
+animation = &"attack_01"
 autoplay = "idle"
-frame_progress = 0.8278024
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=846920477]
 visible = false
@@ -551,7 +550,6 @@ unique_name_in_owner = true
 script = ExtResource("14_1rlf2")
 
 [node name="Label" type="Label" parent="." unique_id=934094282]
-visible = false
 texture_filter = 2
 offset_left = -41.0
 offset_top = -47.0
