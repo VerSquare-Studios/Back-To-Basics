@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkm6msp4rom4r"
-path="res://.godot/imported/light_stream.jpg-0b1462110e1020dd21babb8ed4a05a13.ctex"
+uid="uid://s8hxbiwdnlax"
+path="res://.godot/imported/hazard_area.svg-b4011418223be65dec99228af0fe9c8a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://02_world/General/icons/light_stream.jpg"
-dest_files=["res://.godot/imported/light_stream.jpg-0b1462110e1020dd21babb8ed4a05a13.ctex"]
+source_file="res://00_global/icons/hazard_area.svg"
+dest_files=["res://.godot/imported/hazard_area.svg-b4011418223be65dec99228af0fe9c8a.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

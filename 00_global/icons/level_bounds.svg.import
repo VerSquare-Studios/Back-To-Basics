@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvhoiy4b1abhp"
-path="res://.godot/imported/level_transition.svg-16d0447f170b27e66dde290a416e9bef.ctex"
+uid="uid://cs1iutmmu461q"
+path="res://.godot/imported/level_bounds.svg-59b2363038456ebb3623e96f4927c96c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://02_world/General/icons/level_transition.svg"
-dest_files=["res://.godot/imported/level_transition.svg-16d0447f170b27e66dde290a416e9bef.ctex"]
+source_file="res://00_global/icons/level_bounds.svg"
+dest_files=["res://.godot/imported/level_bounds.svg-59b2363038456ebb3623e96f4927c96c.ctex"]
 
 [params]
 

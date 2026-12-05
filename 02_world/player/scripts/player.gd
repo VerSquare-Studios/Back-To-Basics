@@ -4,10 +4,12 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 
 #region ///
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var animated_player: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animated_player: AnimatedSprite2D = $Node2D/AnimatedSprite2D
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 @onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
+@onready var attack_area: AttackArea = %AttackArea
+@onready var Player_Node2D: Node2D = $Node2D
 #endregion
 
 #region /// Ekspor Variabel
@@ -64,17 +66,23 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_MINUS:
-			if Input.is_key_pressed(KEY_SHIFT):
-				max_hp -= 10
-			else:
-				hp -= 2
-		elif event.keycode == KEY_EQUAL:
-			if Input.is_key_pressed(KEY_SHIFT):
-				max_hp += 10
-			else:
-				hp += 2
+	# DEBUG
+	if OS.is_debug_build():
+		if event.is_action_pressed("attack"):
+			attack_area.activate()
+			return
+		if event is InputEventKey and event.pressed:
+			if event.keycode == KEY_MINUS:
+				if Input.is_key_pressed(KEY_SHIFT):
+					max_hp -= 10
+				else:
+					hp -= 2
+			elif event.keycode == KEY_EQUAL:
+				if Input.is_key_pressed(KEY_SHIFT):
+					max_hp += 10
+				else:
+					hp += 2
+	# END DEBUG
 	
 	change_state( current_state.handle_input(event) )
 	pass
@@ -130,7 +138,8 @@ func update_direction() -> void:
 	direction = Vector2(x_axis, y_axis)
 	
 	if direction.x != 0:
-		animated_player.scale.x = direction.x
+		attack_area.flip(direction.x)
+		Player_Node2D.scale.x = direction.x
 	pass
 
 func add_debug_indicator(color: Color = Color.RED) -> void:

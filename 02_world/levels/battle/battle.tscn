@@ -5,6 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://cbvk6oktxu8m3" path="res://02_world/General/player_spawn/player_spawn.tscn" id="4_8nhr7"]
 [ext_resource type="PackedScene" uid="uid://ct8tfilmgghy2" path="res://00_global/scene_transition/scene_transition.tscn" id="4_kfn0v"]
 [ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player.tscn" id="5_kfn0v"]
+[ext_resource type="Script" uid="uid://ck6fkct3b2aw0" path="res://00_global/audio/music/music_auto_trigger.gd" id="6_jcnh3"]
+[ext_resource type="AudioStream" uid="uid://dgjnv82iuo8or" path="res://00_global/audio/music/forest_01.ogg" id="7_i4tej"]
+[ext_resource type="Script" uid="uid://c4u3dmon8j3ku" path="res://00_global/scripts/damage_area.gd" id="8_l8wo5"]
+[ext_resource type="AudioStream" uid="uid://qptt8u31svy6" path="res://00_global/audio/sfx/hit.wav" id="9_l8wo5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_krxft"]
 
 [node name="Battle" type="Node2D" unique_id=449697066]
 
@@ -37,6 +43,20 @@ target_scene = "uid://iec4mfu77iad"
 
 [node name="Player" parent="." unique_id=1921450709 instance=ExtResource("5_kfn0v")]
 position = Vector2(103, 105)
-move_speed = null
-jump_velocity = null
-gravity_multiplier = null
+scale = Vector2(0.6, 0.6)
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1273486003]
+script = ExtResource("6_jcnh3")
+track = ExtResource("7_i4tej")
+metadata/_custom_type_script = "uid://ck6fkct3b2aw0"
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=508486645]
+position = Vector2(264, 174)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("8_l8wo5")
+audio = ExtResource("9_l8wo5")
+metadata/_custom_type_script = "uid://c4u3dmon8j3ku"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=866869460]
+shape = SubResource("RectangleShape2D_krxft")

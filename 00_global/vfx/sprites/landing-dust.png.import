@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs1iutmmu461q"
-path="res://.godot/imported/level_bounds.svg-c4fb1292a7c6621a4ace03298b28f92e.ctex"
+uid="uid://dyvmp706l8nqh"
+path="res://.godot/imported/landing-dust.png-113d2d5f7aaf61b58bad23ff90822db8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://02_world/General/icons/level_bounds.svg"
-dest_files=["res://.godot/imported/level_bounds.svg-c4fb1292a7c6621a4ace03298b28f92e.ctex"]
+source_file="res://00_global/vfx/sprites/landing-dust.png"
+dest_files=["res://.godot/imported/landing-dust.png-113d2d5f7aaf61b58bad23ff90822db8.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

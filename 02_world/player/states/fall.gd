@@ -54,7 +54,8 @@ func process(_delta: float) -> PlayerState:
 # Apa yang terjadi setiap proses fisika di stata ini
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
-		player.add_debug_indicator()
+		#player.add_debug_indicator()
+		VisualEffects.land_dust(player.global_position)
 		
 		if buffer_timer > 0:
 			return jump

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2nqph06im4oq"
-path="res://.godot/imported/player_spawn.svg-a819cba57bf3a140ec13ce9ab818bb2e.ctex"
+uid="uid://bbtodrrap8yp8"
+path="res://.godot/imported/attack_area.svg-21653ae476ec1a9e58b41011c667927a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://02_world/General/icons/player_spawn.svg"
-dest_files=["res://.godot/imported/player_spawn.svg-a819cba57bf3a140ec13ce9ab818bb2e.ctex"]
+source_file="res://00_global/icons/attack_area.svg"
+dest_files=["res://.godot/imported/attack_area.svg-21653ae476ec1a9e58b41011c667927a.ctex"]
 
 [params]
 
