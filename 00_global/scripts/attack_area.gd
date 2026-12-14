@@ -18,8 +18,22 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage(self)
 		var position: Vector2 = global_position
 		position.x = body.global_position.x
-		VisualEffects.hit(position)
+
+		# Taking damage as the player uses the DAMAGE effect.
+		# Hitting a boss uses the HIT effect instead.
+		if _belongs_to_group(body, &"Boss"):
+			VisualEffects.hit(position)
+		else:
+			VisualEffects.damage(position)
 	pass
+
+func _belongs_to_group(node: Node, group: StringName) -> bool:
+	var current: Node = node
+	while current:
+		if current.is_in_group(group):
+			return true
+		current = current.get_parent()
+	return false
 
 func activate(duration: float = 0.1) -> void:
 	set_activate()

@@ -19,8 +19,10 @@ func hit(pos: Vector2) -> void:
 	var dust: DustEffect = _create_dust_effects(pos)
 	dust.start(DustEffect.TYPE.HIT)
 	pass
-	
-func hit_particles() -> void:
+
+func damage(pos: Vector2) -> void:
+	var dust: DustEffect = _create_dust_effects(pos)
+	dust.start(DustEffect.TYPE.DAMAGE)
 	pass
 	
 func camera_shake(strength: float = 1.0) -> void:

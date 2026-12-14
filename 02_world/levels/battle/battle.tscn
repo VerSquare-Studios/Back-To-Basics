@@ -7,10 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cgc5diq6jjt7c" path="res://02_world/player/player.tscn" id="5_kfn0v"]
 [ext_resource type="Script" uid="uid://ck6fkct3b2aw0" path="res://00_global/audio/music/music_auto_trigger.gd" id="6_jcnh3"]
 [ext_resource type="AudioStream" uid="uid://dgjnv82iuo8or" path="res://00_global/audio/music/forest_01.ogg" id="7_i4tej"]
-[ext_resource type="Script" uid="uid://c4u3dmon8j3ku" path="res://00_global/scripts/damage_area.gd" id="8_l8wo5"]
-[ext_resource type="AudioStream" uid="uid://qptt8u31svy6" path="res://00_global/audio/sfx/hit.wav" id="9_l8wo5"]
+[ext_resource type="Script" uid="uid://sjcsyfhn6a6n" path="res://00_global/scripts/hazard_area.gd" id="8_pdr34"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_krxft"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6uk0"]
 
 [node name="Battle" type="Node2D" unique_id=449697066]
 
@@ -50,13 +49,15 @@ script = ExtResource("6_jcnh3")
 track = ExtResource("7_i4tej")
 metadata/_custom_type_script = "uid://ck6fkct3b2aw0"
 
-[node name="DamageArea" type="Area2D" parent="." unique_id=508486645]
-position = Vector2(264, 174)
-collision_layer = 32
-collision_mask = 0
-script = ExtResource("8_l8wo5")
-audio = ExtResource("9_l8wo5")
-metadata/_custom_type_script = "uid://c4u3dmon8j3ku"
+[node name="Node2D" type="Node2D" parent="." unique_id=1470443147]
+position = Vector2(206, 171)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=866869460]
-shape = SubResource("RectangleShape2D_krxft")
+[node name="HazardArea" type="Area2D" parent="Node2D" unique_id=1090316123]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("8_pdr34")
+metadata/_custom_type_script = "uid://sjcsyfhn6a6n"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/HazardArea" unique_id=1407096432]
+shape = SubResource("RectangleShape2D_v6uk0")
+debug_color = Color(0.9647059, 0, 0, 0.41960785)

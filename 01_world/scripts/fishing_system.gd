@@ -13,6 +13,33 @@ signal fishing_finished(success: bool, fish: FishType, value: int)
 @onready var progress: ProgressBar = %Progress
 @onready var fish_name: Label = %FishName
 @onready var particles: GPUParticles2D = %Particles
+@onready var hook_prompt: Label = %HookPrompt
+
+# Texture per ikan (sesuai aset yang diimport di world 1).
+var _fish_textures: Dictionary = {
+	"Bebek": preload("res://01_world/assets/fish/bebek-Sheet.png"),
+	"Paus": preload("res://01_world/assets/fish/paus-Sheet.png"),
+	"Hiu": preload("res://01_world/assets/fish/hiu-Sheet.png"),
+	"Ikan Pedang": preload("res://01_world/assets/fish/ikan-pedang-Sheet.png"),
+	"Ikan Buntal": preload("res://01_world/assets/fish/ikan-buntal-Sheet.png"),
+	"Nemo": preload("res://01_world/assets/fish/nemo-Sheet.png"),
+	"Ikan Random": preload("res://01_world/assets/fish/iwak-random-Sheet.png"),
+	"Kayu": preload("res://01_world/assets/fish/kayu-Sheet.png"),
+	"Carp": preload("res://01_world/assets/fish/iwak-random-Sheet.png"),
+}
+
+# Rarity display (aturan world 1).
+var _fish_rarity: Dictionary = {
+	"Paus": "Legend",
+	"Bebek": "Legend",
+	"Hiu": "Epic",
+	"Ikan Pedang": "Epic",
+	"Ikan Buntal": "Epic",
+	"Nemo": "Common",
+	"Ikan Random": "Common",
+	"Kayu": "Common",
+	"Carp": "Common",
+}
 
 const BASE_BAR_HEIGHT := 20.0
 const BASE_HOOK_WINDOW := 0.6
@@ -44,7 +71,7 @@ func _ready():
 
 func _unhandled_input(event):
 	if _state == STATE.HOOK:
-		if event.is_action_pressed("ui_accept") or event.is_action_pressed("attack"):
+		if event.is_action_pressed("ui_accept") or event.is_action_pressed("attack") or event.is_action_pressed("interact"):
 			_on_hook()
 
 func _update_input_bar(delta: float):
@@ -125,12 +152,15 @@ func _physics_process(delta: float):
 func _prompt_hook():
 	_state = STATE.HOOK
 	_hook_window = BASE_HOOK_WINDOW * rod.hook_window_mult
+	hook_prompt.text = "CATCH!  Tekan Spasi/E"
+	hook_prompt.visible = true
 	
 	_flash_node(catch_area, 0.12)
 	_punch_ui(root_ui, 1.05, 0.08)
 
 func _fail(_why: String):
 	_state = STATE.END
+	hook_prompt.visible = false
 	print("fail : " + _why)
 	
 	_shake(5.0, 0.20)
@@ -140,8 +170,11 @@ func _fail(_why: String):
 
 func _success():
 	_state = STATE.END
+	hook_prompt.visible = false
 	particles.emitting = true
-	fish_name.show()
+	var rarity: String = str(_fish_rarity.get(fish.fish_name, "Common"))
+	fish_name.text = "CATCH! %s (%s)" % [fish.fish_name, rarity]
+	fish_name.visible = true
 	
 	_shake(10.0, 0.25)
 	_punch_ui(root_ui, 1.12, 0.18)
@@ -151,6 +184,7 @@ func _success():
 
 func _on_hook():
 	_state = STATE.PLAY
+	hook_prompt.visible = false
 	_progress_val = 20.0 #Head start
 	
 	_time_freeze(0.06 * rod.hit_freeze_mult)
@@ -180,6 +214,8 @@ func _set_defaults():
 	_hook_window = BASE_HOOK_WINDOW * rod.hook_window_mult
 	_bite_timer = _rng_bite_time()
 	_fish_seed = randf() * 1000.0
+	hook_prompt.visible = false
+	_apply_fish_texture()
 	
 	_set_catch_bar_visual()
 	_set_fish_visual()
@@ -187,6 +223,8 @@ func _set_defaults():
 	_punch_ui(root_ui, 1.03, 0.12)
 
 func _set_fish_visual():
+	if fish_icon == null or bar_track == null:
+		return
 	var y: float = lerp(
 		bar_track.global_position.y + bar_track.size.y - 12.0,
 		bar_track.global_position.y + 12.0,
@@ -195,6 +233,37 @@ func _set_fish_visual():
 	
 	fish_icon.global_position.y = y
 	fish_icon.modulate = fish.tint
+
+
+func _apply_fish_texture() -> void:
+	if fish == null or fish_icon == null:
+		return
+	var tex: Variant = _fish_textures.get(fish.fish_name, null)
+	if tex is Texture2D:
+		# Paksa 1 frame (frame pertama) kalau yang dipakai ternyata sheet penuh.
+		var final_tex: Texture2D = tex
+		if not (tex is AtlasTexture):
+			var path: String = tex.resource_path
+			var frame: Vector2 = _frame_size_for_path(path, tex.get_size())
+			if frame != tex.get_size():
+				var at: AtlasTexture = AtlasTexture.new()
+				at.atlas = tex
+				at.region = Rect2(Vector2.ZERO, frame)
+				final_tex = at
+		fish_icon.texture = final_tex
+		fish_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pass
+
+
+func _frame_size_for_path(path: String, size: Vector2) -> Vector2:
+	var p: String = path.to_lower()
+	# Pakai 1 frame saja (frame pertama) HANYA untuk sheet yang memang multi-frame.
+	if p.ends_with("bebek-sheet.png"):
+		return Vector2(32, 32)
+	if p.ends_with("hiu-sheet.png"):
+		return Vector2(64, 64)
+	# Sisanya 1 gambar utuh (jangan dipotong).
+	return size
 
 func _handle_collisions(delta: float):
 	var on_fish := _is_bar_over_fish()

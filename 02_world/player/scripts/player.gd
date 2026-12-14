@@ -2,6 +2,10 @@ class_name Player extends CharacterBody2D
 
 const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 
+#region // Signals
+signal damage_taken
+#endregion
+
 #region ///
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animated_player: AnimatedSprite2D = $Node2D/AnimatedSprite2D
@@ -10,6 +14,8 @@ const DEBUG_JUMP_INDICATOR = preload("uid://ce4lauxsqsqbi")
 @onready var one_way_platform_raycast: RayCast2D = $OneWayPlatformRaycast
 @onready var attack_area: AttackArea = %AttackArea
 @onready var Player_Node2D: Node2D = $Node2D
+@onready var damage_area: DamageArea = %DamageArea
+@onready var DA_stand: CollisionShape2D = %CollisionStand
 #endregion
 
 #region /// Ekspor Variabel
@@ -51,6 +57,12 @@ func _ready() -> void:
 	# initialisasi state
 	initialize_state()
 	self.call_deferred("reparent", get_tree().root)
+	
+	damage_area.damage_taken.connect(_on_damage_taken)
+	
+	hp = max_hp
+	
+	PlayerHud.visible = true
 	pass
 	
 func _process(_delta: float) -> void:
@@ -66,6 +78,8 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("jump") and velocity.y < 0:
+		velocity.y += 0.5
 	# DEBUG
 	if OS.is_debug_build():
 		if event is InputEventKey and event.pressed:
@@ -126,6 +140,9 @@ func change_state( new_state: PlayerState ) -> void:
 	pass
 
 func update_direction() -> void:
+	if current_state == current_state.death:
+		return
+	
 	var prev_direction: Vector2 = direction
 	#direction = Input.get_vector("left", "right", "up", "down")
 	
@@ -153,4 +170,12 @@ func add_debug_indicator(color: Color = Color.RED) -> void:
 	
 func _on_player_healed(amount: float) -> void:
 	hp += amount
+	pass
+	
+func _on_damage_taken(attack_area: AttackArea) -> void:
+	if current_state == current_state.death:
+		return
+
+	hp -= attack_area.damage
+	damage_taken.emit()
 	pass

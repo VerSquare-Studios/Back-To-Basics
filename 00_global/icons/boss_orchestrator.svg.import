@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://npr0t5f7k8pn"
-path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+uid="uid://6lp87kotfxod"
+path="res://.godot/imported/boss_orchestrator.svg-aba6b4973e086546449d98fed3e3ff99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icon.svg"
-dest_files=["res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+source_file="res://00_global/icons/boss_orchestrator.svg"
+dest_files=["res://.godot/imported/boss_orchestrator.svg-aba6b4973e086546449d98fed3e3ff99.ctex"]
 
 [params]
 

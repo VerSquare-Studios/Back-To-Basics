@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvItem" format=3]
+
+[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://01_world/scripts/inventory_item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d1nu6l1fx6k17" path="res://01_world/assets/fish/paus-Sheet.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Boss Relic"
+texture = ExtResource("2_icon")
+price = 0
+rarity = "Epic"
+metadata/_custom_type_script = "uid://j7e8by5gv1w2"
