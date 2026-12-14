@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://v753qdweteb0"]
+
+[ext_resource type="Script" uid="uid://ytyqddu28uv7" path="res://03-Menu/scripts/control.gd" id="1_uf5m5"]
+[ext_resource type="Texture2D" uid="uid://dogka1cjdjknv" path="res://03-Menu/ui/New Project 166 [8526650].png" id="2_14dnr"]
+[ext_resource type="Texture2D" uid="uid://cotrfjheoralo" path="res://03-Menu/ui/New Project [1139DA7].png" id="3_2s7n3"]
+[ext_resource type="Texture2D" uid="uid://771v1y84gacc" path="res://03-Menu/ui/New Project [008FD59].png" id="4_ydcv4"]
+
+[sub_resource type="Animation" id="Animation_fj5cn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("openmain:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iy58a"]
+resource_name = "fade_out"
+length = 2.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("openmain:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.68, 2.0666666),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6a6wx"]
+_data = {
+&"RESET": SubResource("Animation_fj5cn"),
+&"fade_out": SubResource("Animation_iy58a")
+}
+
+[node name="main" type="Control" unique_id=168016926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uf5m5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1507810583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="main" type="TextureRect" parent="." unique_id=794481016]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1981253711]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_14dnr")
+expand_mode = 1
+
+[node name="openmain" type="TextureButton" parent="." unique_id=573279108]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.79800004
+anchor_top = 0.906
+anchor_right = 0.79800004
+anchor_bottom = 0.906
+offset_left = -107.04001
+offset_top = -68.62001
+offset_right = 109.216
+offset_bottom = 104.84801
+texture_normal = ExtResource("3_2s7n3")
+texture_pressed = ExtResource("4_ydcv4")
+texture_hover = ExtResource("4_ydcv4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1046678009]
+libraries/ = SubResource("AnimationLibrary_6a6wx")
+
+[connection signal="pressed" from="openmain" to="." method="_on_openmain_pressed"]

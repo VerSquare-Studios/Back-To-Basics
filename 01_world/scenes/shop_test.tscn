@@ -1,0 +1,21 @@
+﻿[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://01_world/assets/images/Levels/tilemap forest.png" id="1_fq3dd"]
+[ext_resource type="PackedScene" path="res://01_world/scenes/player.tscn" id="1_h8olr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t4gut"]
+texture = ExtResource("1_fq3dd")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_trccy"]
+sources/1 = SubResource("TileSetAtlasSource_t4gut")
+
+[node name="ShopTest" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_trccy")
+format = 2
+
+[node name="Player" parent="." instance=ExtResource("1_h8olr")]
+position = Vector2(238, 141)
+scale = Vector2(1, 1)

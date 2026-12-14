@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FishType" format=3 uid="uid://cbu2vi4nsmpt"]
+
+[ext_resource type="Script" uid="uid://jldui0tsjfsm" path="res://Fish_type.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fish_name = "Ikan Random"
+base_price = 25
+tint = Color(0.8, 1, 0.8, 1)
+difficulty = 0.35
+metadata/_custom_type_script = "uid://jldui0tsjfsm"

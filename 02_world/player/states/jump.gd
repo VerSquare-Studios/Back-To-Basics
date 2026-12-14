@@ -23,9 +23,10 @@ func exit() -> void:
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?
 func handle_input( _event: InputEvent ) -> PlayerState:
+	if _event.is_action_pressed("attack"):
+		return attack
 	if _event.is_action_released("jump"):
-		player.velocity.y *= 0.5
-		
+		#player.velocity.y *= 0.5
 		return fall
 	
 	return next_state

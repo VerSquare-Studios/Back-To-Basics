@@ -12,6 +12,9 @@ var next_state: PlayerState
 @onready var jump: PlayerStateJump = %Jump
 @onready var fall: PlayerStateFall = %Fall
 @onready var crouch: PlayerStateCrouch = %Crouch
+@onready var attack: PlayerStateAttack= %Attack
+@onready var take_damage: PlayerStateTakeDamage = %TakeDamage
+@onready var death: PlayerStateDeath = %Death
 #endregion
 
 # Apa yang terjadi jika state di initialisasi

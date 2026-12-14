@@ -19,7 +19,7 @@ func enter() -> void:
 	
 	player.gravity_multiplier = fall_gravity_mutiplier
 	
-	if player.previous_state == jump:
+	if player.previous_state == jump or player.previous_state == attack:
 		coyote_timer = 0
 	else:
 		coyote_timer = coyote_time
@@ -35,6 +35,8 @@ func exit() -> void:
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?
 func handle_input( _event: InputEvent ) -> PlayerState:
+	if _event.is_action_pressed("attack"):
+		return attack
 	if _event.is_action_pressed("jump"):
 		if coyote_timer > 0:
 			return jump
@@ -54,7 +56,8 @@ func process(_delta: float) -> PlayerState:
 # Apa yang terjadi setiap proses fisika di stata ini
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
-		player.add_debug_indicator()
+		#player.add_debug_indicator()
+		VisualEffects.land_dust(player.global_position)
 		
 		if buffer_timer > 0:
 			return jump

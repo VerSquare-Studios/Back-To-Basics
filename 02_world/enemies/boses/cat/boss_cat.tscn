@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://guee2byvr5px"]
+
+[ext_resource type="Script" uid="uid://cocp45ujd4y5t" path="res://02_world/enemies/boses/scripts/boss.gd" id="1_boss"]
+[ext_resource type="SpriteFrames" uid="uid://brgs87ksphcxg" path="res://02_world/enemies/boses/cat/boss_cat_frames.tres" id="2_frames"]
+[ext_resource type="Script" uid="uid://b2o1abo1780o2" path="res://00_global/scripts/attack_area.gd" id="3_attack"]
+[ext_resource type="Script" uid="uid://c4u3dmon8j3ku" path="res://00_global/scripts/damage_area.gd" id="4_damage"]
+[ext_resource type="Script" uid="uid://5lr8gdd3pg5o" path="res://02_world/enemies/boses/states/idle.gd" id="5_idle"]
+[ext_resource type="Script" uid="uid://b8h27uwvemytt" path="res://02_world/enemies/boses/states/chase.gd" id="6_chase"]
+[ext_resource type="Script" uid="uid://c8274mwhpmc72" path="res://02_world/enemies/boses/states/dash_attack.gd" id="7_dash"]
+[ext_resource type="Script" uid="uid://bu4gqks6savfc" path="res://02_world/enemies/boses/states/roar.gd" id="8_roar"]
+[ext_resource type="Script" uid="uid://dcb1ndhvu5fpq" path="res://02_world/enemies/boses/states/hurt.gd" id="9_hurt"]
+[ext_resource type="Script" uid="uid://dxnhdffpaaks3" path="res://02_world/enemies/boses/states/death.gd" id="10_death"]
+[ext_resource type="AudioStream" uid="uid://0nmrg35y8inu" path="res://02_world/enemies/boses/cat/audio/scream.mp3" id="11_scream"]
+[ext_resource type="AudioStream" uid="uid://ckkl28fck3o6k" path="res://02_world/enemies/boses/cat/audio/Death-boss-sfx.ogg" id="12_death_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(52, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dash"]
+size = Vector2(70, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_roar"]
+radius = 105.0
+
+[node name="BossCat" type="CharacterBody2D" unique_id=1734810172 groups=["Boss"]]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_boss")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=929837905]
+position = Vector2(0, -41)
+sprite_frames = ExtResource("2_frames")
+animation = &"death"
+autoplay = "idle"
+frame = 10
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1166083498]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1766342695]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("4_damage")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1722302019]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="DashHitbox" type="Area2D" parent="." unique_id=1754109653]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_attack")
+damage = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DashHitbox" unique_id=1016614939]
+position = Vector2(0, -35)
+shape = SubResource("RectangleShape2D_dash")
+
+[node name="RoarHitbox" type="Area2D" parent="." unique_id=1181759076]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("3_attack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoarHitbox" unique_id=1223831303]
+position = Vector2(0, -35)
+shape = SubResource("CircleShape2D_roar")
+
+[node name="RoarAudio" type="AudioStreamPlayer2D" parent="." unique_id=1972832102]
+unique_name_in_owner = true
+stream = ExtResource("11_scream")
+volume_db = -3.0
+
+[node name="DeathAudio" type="AudioStreamPlayer2D" parent="." unique_id=779423514]
+unique_name_in_owner = true
+stream = ExtResource("12_death_sfx")
+volume_db = -3.0
+
+[node name="States" type="Node" parent="." unique_id=1517516736]
+
+[node name="Idle" type="Node" parent="States" unique_id=745416870]
+unique_name_in_owner = true
+script = ExtResource("5_idle")
+wait_time = 0.6
+
+[node name="Chase" type="Node" parent="States" unique_id=1538559262]
+unique_name_in_owner = true
+script = ExtResource("6_chase")
+
+[node name="DashAttack" type="Node" parent="States" unique_id=69430729]
+unique_name_in_owner = true
+script = ExtResource("7_dash")
+
+[node name="Roar" type="Node" parent="States" unique_id=1211919740]
+unique_name_in_owner = true
+script = ExtResource("8_roar")
+
+[node name="Hurt" type="Node" parent="States" unique_id=2145031656]
+unique_name_in_owner = true
+script = ExtResource("9_hurt")
+
+[node name="Death" type="Node" parent="States" unique_id=1515517449]
+unique_name_in_owner = true
+script = ExtResource("10_death")

@@ -23,8 +23,9 @@ script = ExtResource("1_beki4")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1632776867]
 layout_mode = 0
-offset_left = -2.3288345
-offset_right = 92.496025
+offset_left = -2.6998386
+offset_top = -11.399483
+offset_right = 90.69883
 offset_bottom = 52.24637
 texture = ExtResource("2_cdwk6")
 patch_margin_left = 6
@@ -70,3 +71,26 @@ layout_mode = 2
 
 [node name="inv_UI_slot8" parent="NinePatchRect/GridContainer" unique_id=1706134411 instance=ExtResource("3_wtlfd")]
 layout_mode = 2
+
+[node name="inv_UI_slot9" parent="NinePatchRect/GridContainer" unique_id=1392683906 instance=ExtResource("3_wtlfd")]
+layout_mode = 2
+
+[node name="inv_UI_slot10" parent="NinePatchRect/GridContainer" unique_id=2141006058 instance=ExtResource("3_wtlfd")]
+layout_mode = 2
+
+[node name="inv_UI_slot11" parent="NinePatchRect/GridContainer" unique_id=884776630 instance=ExtResource("3_wtlfd")]
+layout_mode = 2
+
+[node name="inv_UI_slot12" parent="NinePatchRect/GridContainer" unique_id=2003916408 instance=ExtResource("3_wtlfd")]
+layout_mode = 2
+
+[node name="GoldLabel" type="Label" parent="." unique_id=2003916499]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -24.0
+offset_right = 90.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 8
+text = "Gold : 0"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://duyab16dcnxtk"]
 
 [ext_resource type="Script" uid="uid://6rjwxafrcv3v" path="res://03-Menu/scripts/menu.gd" id="1_acj3s"]
+[ext_resource type="Script" uid="uid://ck6fkct3b2aw0" path="res://00_global/audio/music/music_auto_trigger.gd" id="2_ahk56"]
+[ext_resource type="AudioStream" uid="uid://b8fg0gvb76t0m" path="res://00_global/audio/music/title_01.ogg" id="3_mmowm"]
 
 [node name="Menu" type="Control" unique_id=657876046]
 layout_mode = 3
@@ -33,3 +35,8 @@ text = "Topdown Gameplay"
 [node name="Platformer" type="Button" parent="VBoxContainer" unique_id=1092541339]
 layout_mode = 2
 text = "Platformer Gameplay"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=51872416]
+script = ExtResource("2_ahk56")
+track = ExtResource("3_mmowm")
+metadata/_custom_type_script = "uid://ck6fkct3b2aw0"

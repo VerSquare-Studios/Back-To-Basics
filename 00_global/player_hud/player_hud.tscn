@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dr8raxehjkuam"]
 
-[ext_resource type="Texture2D" uid="uid://bmc3d4a0lqbnk" path="res://00_global/player_hud/sprites/health_bar_frame.png" id="1_hv14i"]
 [ext_resource type="Script" uid="uid://c3wqa44radqu0" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
+[ext_resource type="FontFile" uid="uid://bygnw4x4iinxo" path="res://00_global/fonts/Faith Collapsing.ttf" id="3_tdgrf"]
+[ext_resource type="FontFile" uid="uid://ddkmgkgv75opw" path="res://00_global/fonts/evanescent_p.ttf" id="4_4jtec"]
+[ext_resource type="Texture2D" uid="uid://cu0kbp5sl3b0i" path="res://01_world/assets/inventory/items/coin.png" id="5_coin"]
 
 [sub_resource type="Gradient" id="Gradient_vb1bs"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -14,6 +16,30 @@ colors = PackedColorArray(0.6418651, 0.20947728, 0.2176035, 1, 0.9374589, 0.5137
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_q20oi"]
 gradient = SubResource("Gradient_26715")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_26715"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdgrf"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.69803923, 0.26666668, 0.27058825, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 6
 
 [node name="PlayerHud" type="CanvasLayer" unique_id=1506449761]
 layer = 2
@@ -32,33 +58,188 @@ mouse_filter = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.208
-anchor_bottom = 0.17
-offset_right = 0.15999603
-offset_bottom = 0.099998474
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Control/HPMarginContainer" unique_id=1266655963]
-layout_mode = 2
-texture = ExtResource("1_hv14i")
-region_rect = Rect2(0, 0, 40, 20)
-patch_margin_left = 27
-patch_margin_right = 7
-
-[node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=686829333]
-unique_name_in_owner = true
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 19.0
-offset_top = 13.0
-offset_right = -3.0
-offset_bottom = -17.0
+anchor_right = 0.32200003
+anchor_bottom = 0.268
+offset_left = 7.0
+offset_top = 6.0
+offset_right = -47.560013
+offset_bottom = -56.36
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer" unique_id=686829333]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 2
 value = 40.0
 rounded = true
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_krxft")
 texture_progress = SubResource("GradientTexture2D_q20oi")
+
+[node name="Dead" type="Control" parent="Control" unique_id=1258322717]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/Dead" unique_id=1837983399]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4509804)
+
+[node name="Label" type="Label" parent="Control/Dead" unique_id=56703102]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.404
+anchor_right = 0.671
+anchor_bottom = 0.596
+offset_left = -24.920013
+offset_top = -28.080002
+offset_right = 23.919983
+offset_bottom = -27.919998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tdgrf")
+theme_override_font_sizes/font_size = 18
+text = "You Dead"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/Dead" unique_id=1094600212]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -5.205002
+offset_right = 140.0
+offset_bottom = 34.795
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="Control/Dead/HBoxContainer" unique_id=878775088]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_4jtec")
+text = "Load Last Save"
+
+[node name="Button2" type="Button" parent="Control/Dead/HBoxContainer" unique_id=1724187938]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_4jtec")
+text = "Quit to Title Screen"
+
+[node name="BossHP" type="Control" parent="Control" unique_id=345412705]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 236.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_group_ = true
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/BossHP" unique_id=1517244219]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.5775
+offset_top = -24.0
+offset_right = 100.577515
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_26715")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tdgrf")
+max_value = 1.0
+show_percentage = false
+
+[node name="BossName" type="Label" parent="Control/BossHP" unique_id=1550838337]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -24.0
+offset_right = 95.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "BossName"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldContainer" type="HBoxContainer" parent="Control"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+mouse_filter = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -110.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Coin" type="TextureRect" parent="Control/GoldContainer"]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="Control/GoldContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_tdgrf")
+theme_override_font_sizes/font_size = 12
+text = "500"
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -58.0
+offset_right = 220.0
+offset_bottom = -4.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 0
+vertical_alignment = 2

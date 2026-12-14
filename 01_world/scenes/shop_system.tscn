@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://by80kgymccmwd"]
+
+[ext_resource type="Script" uid="uid://1kdlkrhbyjkh" path="res://01_world/scripts/shop_system.gd" id="1_shop"]
+[ext_resource type="Script" uid="uid://j7e8by5gv1w2" path="res://01_world/scripts/inventory_item.gd" id="2_1tj08"]
+[ext_resource type="Resource" uid="uid://lmb814f0muhr" path="res://01_world/assets/inventory/items/paus.tres" id="3_paus"]
+[ext_resource type="Resource" uid="uid://ol426lku0kaa" path="res://01_world/assets/inventory/items/bebek.tres" id="4_bebek"]
+[ext_resource type="Resource" uid="uid://cisvo8k5aw2dj" path="res://01_world/assets/inventory/items/hiu.tres" id="5_hiu"]
+[ext_resource type="Resource" uid="uid://y883k3ul3c2b" path="res://01_world/assets/inventory/items/ikan_pedang.tres" id="6_pedang"]
+[ext_resource type="Resource" uid="uid://epab4f5m383h" path="res://01_world/assets/inventory/items/ikan_buntal.tres" id="7_buntal"]
+[ext_resource type="Resource" uid="uid://b4q2pejc3hne7" path="res://01_world/assets/inventory/items/nemo.tres" id="8_nemo"]
+[ext_resource type="Resource" uid="uid://bjnpad41ba78s" path="res://01_world/assets/inventory/items/iwak_random.tres" id="9_random"]
+[ext_resource type="Resource" uid="uid://bg7ijrqaddwak" path="res://01_world/assets/inventory/items/kayu.tres" id="10_kayu"]
+
+[node name="ShopSystem" type="Control" unique_id=260217978 node_paths=PackedStringArray("shop_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_shop")
+shop_items = Array[ExtResource("2_1tj08")]([ExtResource("3_paus"), ExtResource("4_bebek"), ExtResource("5_hiu"), ExtResource("6_pedang"), ExtResource("7_buntal"), ExtResource("8_nemo"), ExtResource("9_random"), ExtResource("10_kayu")])
+shop_container = NodePath("UI/Panel/ScrollContainer/VBoxContainer")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1082819986]
+
+[node name="Currency" type="Label" parent="UI" unique_id=1623158244]
+offset_left = 376.0
+offset_top = 7.0
+offset_right = 472.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 10
+text = "Gold : 10"
+horizontal_alignment = 2
+
+[node name="Panel" type="Panel" parent="UI" unique_id=322626701]
+offset_left = 376.0
+offset_top = 25.0
+offset_right = 472.0
+offset_bottom = 133.0
+
+[node name="Label" type="Label" parent="UI/Panel" unique_id=1173538145]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 70.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 10
+text = "Shop"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/Panel" unique_id=434968525]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 92.0
+offset_bottom = 102.0
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Panel/ScrollContainer" unique_id=1028100704]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1470448277]

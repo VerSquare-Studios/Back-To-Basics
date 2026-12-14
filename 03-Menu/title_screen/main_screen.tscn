@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://dpt0i2imf50q6"]
+
+[ext_resource type="Script" uid="uid://de1m7100rmvs7" path="res://03-Menu/scripts/main_screen.gd" id="1_sjiej"]
+[ext_resource type="Texture2D" uid="uid://dogka1cjdjknv" path="res://03-Menu/ui/New Project 166 [8526650].png" id="2_bkx1i"]
+[ext_resource type="Texture2D" uid="uid://bxroq445oqh7" path="res://03-Menu/ui/New Project [EC6E379].png" id="3_4sv2p"]
+[ext_resource type="Texture2D" uid="uid://cer28ecl8r24w" path="res://03-Menu/ui/New Project [3044B56].png" id="4_0osx7"]
+[ext_resource type="Texture2D" uid="uid://b71hs31pt5tug" path="res://03-Menu/ui/New Project [B9498E2].png" id="5_62wn8"]
+[ext_resource type="Texture2D" uid="uid://bj28gfk260k5d" path="res://03-Menu/ui/New Project [61F1F6A].png" id="5_ywh4s"]
+[ext_resource type="Script" uid="uid://dhnpnf7si13mn" path="res://03-Menu/ui/rectangle.gd" id="6_sjiej"]
+[ext_resource type="Texture2D" uid="uid://c075daq5xy41y" path="res://03-Menu/ui/New Project [5713F63].png" id="6_ue4rx"]
+[ext_resource type="Texture2D" uid="uid://mltxkdwupila" path="res://03-Menu/ui/New Project [79D16C0].png" id="9_4sv2p"]
+
+[sub_resource type="Animation" id="Animation_sjiej"]
+length = 2.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("logo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3, 235), Vector2(-3, 2.58)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("rectangle:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.7666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("logo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.7333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("start:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(593.28, 85.536)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("start:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0osx7"]
+resource_name = "fade out"
+
+[sub_resource type="Animation" id="Animation_4sv2p"]
+resource_name = "intro"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("rectangle:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.01),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(230, 280), Vector2(230, 239)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.04),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(48, 250), Vector2(48, 192)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("rectangle:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.03),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("logo:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.0333334),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("start:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.06),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(593.28, 120), Vector2(593.28, 150)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("start:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.03),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0osx7"]
+_data = {
+&"RESET": SubResource("Animation_sjiej"),
+&"fade out": SubResource("Animation_0osx7"),
+&"intro": SubResource("Animation_4sv2p")
+}
+
+[node name="main_screen" type="Control" unique_id=1148141394]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sjiej")
+
+[node name="main" type="TextureRect" parent="." unique_id=78296580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bkx1i")
+expand_mode = 1
+
+[node name="rectangle" type="TextureRect" parent="." unique_id=289733090]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.312
+anchor_top = 0.46500003
+anchor_right = 0.312
+anchor_bottom = 0.46500003
+offset_left = -53.76001
+offset_top = -100.55001
+offset_right = 97.23999
+offset_bottom = -35.55001
+pivot_offset = Vector2(153, 80)
+pivot_offset_ratio = Vector2(-0.505, -0.705)
+texture = ExtResource("5_ywh4s")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("6_sjiej")
+
+[node name="logo" type="TextureRect" parent="." unique_id=708265350]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -3.0
+offset_top = 235.0
+offset_right = 259.0
+offset_bottom = 373.99988
+texture = ExtResource("6_ue4rx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="start" type="TextureButton" parent="." unique_id=1665248315]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.505
+anchor_top = 0.284
+anchor_right = 0.975
+anchor_bottom = 0.51500005
+offset_left = 350.88004
+offset_top = 8.856003
+offset_right = 216.43994
+offset_bottom = -27.514015
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(9, 0)
+texture_normal = ExtResource("3_4sv2p")
+texture_pressed = ExtResource("4_0osx7")
+texture_hover = ExtResource("5_62wn8")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="slot" type="TextureButton" parent="." unique_id=1367087449]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.505
+anchor_top = 0.177
+anchor_right = 0.9620001
+anchor_bottom = 0.409
+offset_left = 141.23999
+offset_top = 131.304
+offset_right = -85.22412
+offset_bottom = 180.96799
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(9, 0)
+texture_normal = ExtResource("9_4sv2p")
+texture_pressed = ExtResource("4_0osx7")
+texture_hover = ExtResource("5_62wn8")
+ignore_texture_size = true
+stretch_mode = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=223786701]
+libraries/ = SubResource("AnimationLibrary_0osx7")
+autoplay = &"intro"
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="slot" to="." method="_on_start_pressed"]

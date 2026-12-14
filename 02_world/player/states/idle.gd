@@ -17,7 +17,9 @@ func exit() -> void:
 	pass
 	
 # Apa yang terjadi ketika sebuah tombol di tekan?
-func handle_input( _event: InputEvent ) -> PlayerState:	
+func handle_input( _event: InputEvent ) -> PlayerState:
+	if _event.is_action_pressed("attack"):
+		return attack
 	if _event.is_action_pressed("jump"):
 		return jump
 	
@@ -27,8 +29,8 @@ func handle_input( _event: InputEvent ) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	if player.direction.x != 0:
 		return run
-	elif player.direction.y > 0.5:
-		return crouch
+	#elif player.direction.y > 0.5:
+		#return crouch
 	
 	return next_state
 

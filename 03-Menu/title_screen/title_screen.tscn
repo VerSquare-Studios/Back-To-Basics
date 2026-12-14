@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://dvd7offqmdqrs"]
+
+[ext_resource type="Texture2D" uid="uid://bxroq445oqh7" path="res://03-Menu/ui/New Project [EC6E379].png" id="1_start_normal"]
+[ext_resource type="Script" uid="uid://fdc5o85fwkmc" path="res://03-Menu/scripts/title_screen.gd" id="1_vwy7b"]
+[ext_resource type="Texture2D" uid="uid://bvwff6jhmg53b" path="res://03-Menu/sprite/bg-menu.png" id="1_xk8rq"]
+[ext_resource type="Texture2D" uid="uid://cer28ecl8r24w" path="res://03-Menu/ui/New Project [3044B56].png" id="2_start_pressed"]
+[ext_resource type="Texture2D" uid="uid://bj28gfk260k5d" path="res://03-Menu/ui/New Project [61F1F6A].png" id="2_sy0vr"]
+[ext_resource type="Script" uid="uid://dhnpnf7si13mn" path="res://03-Menu/ui/rectangle.gd" id="3_dbk6g"]
+[ext_resource type="Texture2D" uid="uid://b71hs31pt5tug" path="res://03-Menu/ui/New Project [B9498E2].png" id="3_start_hover"]
+[ext_resource type="Texture2D" uid="uid://c075daq5xy41y" path="res://03-Menu/ui/New Project [5713F63].png" id="4_pygt6"]
+[ext_resource type="Texture2D" uid="uid://mltxkdwupila" path="res://03-Menu/ui/New Project [79D16C0].png" id="4_slot_normal"]
+[ext_resource type="Texture2D" uid="uid://bosq2cdq6hf2a" path="res://03-Menu/ui/New Project [0791A79].png" id="5_slot_hover"]
+[ext_resource type="Texture2D" uid="uid://ck0ox4k1mvemm" path="res://03-Menu/ui/New Project [4B0E256].png" id="6_slot_pressed"]
+[ext_resource type="Texture2D" uid="uid://u7ygk4a4gsus" path="res://03-Menu/ui/New Project [275CE50].png" id="11_pygt6"]
+[ext_resource type="Texture2D" uid="uid://bannoj1wf3o1m" path="res://03-Menu/ui/New Project [A5B8F47].png" id="12_eqv6f"]
+[ext_resource type="Texture2D" uid="uid://d1lxmyehqeoeh" path="res://03-Menu/ui/New Project [EE77FE0].png" id="13_eqv6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_start_normal"]
+atlas = ExtResource("1_start_normal")
+region = Rect2(103, 378, 1749, 302)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_start_pressed"]
+atlas = ExtResource("2_start_pressed")
+region = Rect2(103, 378, 1749, 302)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_start_hover"]
+atlas = ExtResource("3_start_hover")
+region = Rect2(103, 378, 1749, 302)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slot_normal"]
+atlas = ExtResource("4_slot_normal")
+region = Rect2(362, 361, 1175, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slot_pressed"]
+atlas = ExtResource("6_slot_pressed")
+region = Rect2(362, 361, 1175, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slot_hover"]
+atlas = ExtResource("5_slot_hover")
+region = Rect2(362, 361, 1175, 338)
+
+[node name="TittleScreen" type="CanvasLayer" unique_id=1700200183]
+layer = 5
+script = ExtResource("1_vwy7b")
+
+[node name="Screen" type="Control" parent="." unique_id=93135602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Screen" unique_id=1422003701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TilemapContainer" type="Control" parent="Screen" unique_id=849237371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BgMenu" type="Sprite2D" parent="Screen/TilemapContainer" unique_id=660708161]
+position = Vector2(240.00002, 134.99998)
+scale = Vector2(0.25, 0.24999999)
+texture = ExtResource("1_xk8rq")
+
+[node name="Control" type="Control" parent="Screen/TilemapContainer" unique_id=642299157]
+anchors_preset = 0
+offset_right = 238.0
+offset_bottom = 164.0
+
+[node name="rectangle" type="TextureRect" parent="Screen/TilemapContainer/Control" unique_id=1623346148]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.312
+anchor_top = 0.46500003
+anchor_right = 0.312
+anchor_bottom = 0.46500003
+offset_left = 12.743996
+offset_top = -54.260002
+offset_right = 163.74399
+offset_bottom = 10.739998
+pivot_offset = Vector2(153, 80)
+pivot_offset_ratio = Vector2(-0.505, -0.705)
+texture = ExtResource("2_sy0vr")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3_dbk6g")
+
+[node name="logo" type="TextureRect" parent="Screen/TilemapContainer/Control" unique_id=940595300]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 5.0
+offset_right = 249.0
+offset_bottom = 143.99988
+texture = ExtResource("4_pygt6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MainMenu" type="VBoxContainer" parent="Screen" unique_id=1980254594]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -101.0
+offset_right = -24.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="start" type="TextureButton" parent="Screen/MainMenu" unique_id=452474117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 33)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_start_normal")
+texture_pressed = SubResource("AtlasTexture_start_pressed")
+texture_hover = SubResource("AtlasTexture_start_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="slot" type="TextureButton" parent="Screen/MainMenu" unique_id=1868559893]
+visible = false
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_slot_normal")
+texture_pressed = SubResource("AtlasTexture_slot_pressed")
+texture_hover = SubResource("AtlasTexture_slot_hover")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="NewGameMenu" type="VBoxContainer" parent="Screen" unique_id=1339285077]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -101.0
+offset_right = -24.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="NewSlot01" type="TextureButton" parent="Screen/NewGameMenu" unique_id=936807839]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture_normal = ExtResource("11_pygt6")
+texture_pressed = ExtResource("12_eqv6f")
+texture_hover = ExtResource("13_eqv6f")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="slot" type="TextureButton" parent="Screen/NewGameMenu" unique_id=564708067]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_slot_normal")
+texture_pressed = SubResource("AtlasTexture_slot_pressed")
+texture_hover = SubResource("AtlasTexture_slot_hover")
+ignore_texture_size = true
+stretch_mode = 5

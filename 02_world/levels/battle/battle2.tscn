@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bomktxdxuq8mq" path="res://02_world/General/scripts/level_bounds.gd" id="1_833ud"]
 [ext_resource type="TileSet" uid="uid://dhbq5c5plomim" path="res://02_world/levels/tilesets/forrest.tres" id="2_fd3vl"]
+[ext_resource type="Script" uid="uid://ck6fkct3b2aw0" path="res://00_global/audio/music/music_auto_trigger.gd" id="4_fd3vl"]
 [ext_resource type="PackedScene" uid="uid://ct8tfilmgghy2" path="res://00_global/scene_transition/scene_transition.tscn" id="4_ph86g"]
+[ext_resource type="AudioStream" uid="uid://b0a16kunvhvmw" path="res://00_global/audio/music/dungeon_01.ogg" id="5_lvljc"]
 
 [node name="Battle" type="Node2D" unique_id=449697066]
 
@@ -26,3 +28,8 @@ tile_set = ExtResource("2_fd3vl")
 position = Vector2(-2, 193)
 size = 10
 target_scene = "uid://c2y7d0i6wqdnc"
+
+[node name="MusicAutoTrigger" type="Node" parent="." unique_id=1452959590]
+script = ExtResource("4_fd3vl")
+track = ExtResource("5_lvljc")
+metadata/_custom_type_script = "uid://ck6fkct3b2aw0"
