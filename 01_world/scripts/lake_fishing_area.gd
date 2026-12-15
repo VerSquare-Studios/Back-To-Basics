@@ -1,9 +1,9 @@
-extends Area2D
+extends StaticBody2D
 
-# Area interaksi danau: saat dekat danau, player bisa memancing.
 @export var fishing_scene: PackedScene = preload("res://01_world/scenes/fishing_system.tscn")
 
 @onready var prompt_label: Label = get_node_or_null("PromptLabel") as Label
+@onready var area: Area2D = %FishArea
 
 var _player_in_area: bool = false
 var _active_fishing: Node = null
@@ -26,8 +26,8 @@ var _pending_reward_item: InvItem = null
 func _ready() -> void:
 	# Dipakai batu portal agar tidak menarik player saat di area danau.
 	add_to_group("FishingArea")
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
+	area.body_entered.connect(_on_body_entered)
+	area.body_exited.connect(_on_body_exited)
 	pass
 
 
